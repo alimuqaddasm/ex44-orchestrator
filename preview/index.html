@@ -1011,6 +1011,51 @@ a{color:var(--blue)}a:hover{color:var(--ink)}
 .ex .ccpick2 .cckfrow .cckfn{overflow-wrap:anywhere;font-size:13px}
 .ex .ccpick2 .cckfrow input:disabled{opacity:.6}
 @media (max-width:520px){.ex .ccpick2 .cckfrow{grid-template-columns:15px minmax(0,1fr) auto}.ex .ccpick2 .cckfrow .cckfn{grid-column:2 / 4}}
+/* Round 18 (Ali 29 Nov): Projects view tightened; menus float over the page; any card drags into any group; the date
+   tile on every dated card with high priority and done on it; steps save with the task */
+.ex .cccard.ccdated{flex-direction:row;gap:12px;align-items:stretch}
+.ex .cccard.ccdated>.ccacts+.ccdate+.cccbody{padding-right:52px}
+.ex .cccard.ccdated>.ccacts+.ccdate{padding-right:0}
+.ex .ccdate{position:relative}
+.ex .ccdate.today{background:var(--amber-d)}.ex .ccdate.today b{color:var(--amber)}
+.ex .ccdate.late{background:var(--tag-red-bg)}.ex .ccdate.late b,.ex .ccdate.late span{color:var(--tag-red-fg)}
+.ex .ccdate.hi{box-shadow:inset 0 0 0 1.5px color-mix(in oklch,var(--tag-red-fg) 55%,transparent)}
+.ex .ccdate.ok{background:color-mix(in oklch,var(--ok-d) 70%,var(--g1))}.ex .ccdate.ok b{color:var(--ok)}
+.ex .cctilem{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--g0)}
+.ex .cctilem.ok{background:var(--ok);color:var(--g0)}.ex .cctilem.hi{background:var(--tag-red-fg);color:var(--g0)}
+.ex .cccard.fade{opacity:.72}.ex .cccard.fade:hover,.ex .cccard.fade:focus-visible{opacity:1}
+.ex .cccard.cls.fade .cct{color:var(--ink2)}
+/* the floating menu: fixed to the screen, above every box, never clipped */
+.ex .ccpmenu.ccfloat{display:flex!important;position:fixed;right:auto;z-index:60;min-width:200px;max-width:min(320px,calc(100vw - 16px));max-height:min(420px,calc(100vh - 16px));overflow:auto}
+.ex .ccmovel{gap:2px}.ex .ccmovel>.lab{padding:6px 10px 2px}
+.ex .ccmovel input{margin:4px 6px 6px;height:32px;border:1px solid var(--line2);border-radius:8px;padding:0 10px;background:var(--g1);color:var(--ink);font:500 13px/1 var(--f);outline:none}
+.ex .ccmovel input:focus{box-shadow:0 0 0 2px var(--blue)}
+.ex .ccpmenu.ccfloat button{flex:none}
+/* compact rows and clear counts */
+.ex .ccmapv .ccmaph{padding:10px 16px}
+.ex .ccmapv .ccpj{padding:10px 16px}
+.ex .ccmapv .ccroot{padding:9px 12px;gap:6px}
+.ex .ccpcounts{gap:10px}
+.ex .ccpc{font:500 12px/1 var(--f);color:var(--ink3)}.ex .ccpc b{font:600 13px/1 var(--m);color:var(--ink2);margin-right:2px}
+.ex .ccpc.ok b{color:var(--ok)}.ex .ccpc.you b{color:var(--amber)}
+.ex .ccpn{font:600 11px/1 var(--m);color:var(--ink3);min-width:18px;text-align:center}
+@media (min-width: 900px){
+  .ex .ccmapv .ccleafw .ccleaf{height:30px;font-size:13px;padding:0 11px 0 10px;border-radius:9px}
+  .ex .ccmapv .ccpj{grid-template-columns:220px minmax(0,1fr)}
+}
+.ex .ccmapv .ccleaf:focus-visible{outline:none;box-shadow:0 0 0 2px var(--blue)}
+/* drag targets light up while a card or a group is in the hand */
+.ex .ccmapv.dragon .ccsubh,.ex .ccmapv.dragon .ccroot{outline:1.5px dashed color-mix(in oklch,var(--amber) 60%,transparent);outline-offset:2px}
+.ex .ccmapv.dragon .ccsubh.over,.ex .ccmapv.dragon .ccroot.over,.ex .ccmapv.dragon .cclayer.over>.ccsubh{outline:2px solid var(--amber);background:var(--amber-d)}
+/* single tasks: why, and the one click */
+.ex .ccsingle{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ex .ccwhy{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-left:4px}
+.ex .ccwhy .lab{display:inline-flex;gap:4px;align-items:center;font-size:12px}
+.ex .ccwhy .btn.sm{height:26px;padding:0 9px;font-size:12px}
+.ex .ccsingles{gap:10px}
+/* steps: a quiet saving mark, no "not sent" state */
+.ex .ccsavem{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font:500 11.5px/1 var(--f);color:var(--ink3);text-transform:none;letter-spacing:0}
+.ex .ccsavem.ok{color:var(--ok)}
 
 /* Lesson status panel (25 Nov 2026), top of the mentor view. Home tokens only, plus one teal for "revised / made from" */
 .ex-light .lsp{--lsM:oklch(52% 0.09 190 / .28);--lsT:oklch(52% 0.09 190);--lsTd:oklch(60% 0.09 190 / .13);--lsF:oklch(52% 0.09 190);--lsH:oklch(52% 0.09 190 / .45);--lsE:var(--g3)}
@@ -2007,7 +2052,7 @@ window.EX44LS = { html, bind, state: () => S, set: (o) => { Object.assign(S, o);
 (function () {
 "use strict";
 if (window.EX44CC) return;
-let D = ((window.__LIVE && window.__LIVE.cc) || {"tasks":[],"chats":{},"classes":[],"asks":{},"projects":[],"tree":{},"porder":[],"plevel":{},"needs":[],"today":"2026-11-28"});
+let D = ((window.__LIVE && window.__LIVE.cc) || {"tasks":[],"chats":{},"classes":[],"asks":{},"projects":[],"tree":{},"porder":[],"plevel":{},"needs":[],"today":"2026-11-29"});
 // The wiring pass (M3, M4): on the preview home (window.__CCLIVE) the data comes from EX-44's cc.json through live.js, and every
 // change Ali makes is sent to EX-44 through the home's own button road (act: sent at once, then done). What stays in
 // this browser: the project layout, steps ticks, session numbers. The canvas copy keeps working with baked data.
@@ -2020,7 +2065,7 @@ const CNAME = Object.fromEntries(COLS.map((c) => [c[0], c[1]]));
 const ST = { you: ["var(--amber-d)", "var(--amber)"], chat: ["var(--blue-d)", "var(--blue)"], done: ["var(--ok-d)", "var(--ok)"], bad: ["var(--bad-d)", "var(--bad)"], park: ["var(--tn)", "var(--ink2)"] };
 const DOT = { you: "var(--amber)", chat: "var(--blue)", done: "var(--done)", park: "var(--ink3)" };
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const IC = {
+const IC = { info: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01",
   cal: "M4 6.5h16v13H4zM4 10.5h16M8.5 4v4M15.5 4v4", check: "M5 12.5l4.5 4.5L19 7.5", note: "M6 4h9l3 3v13H6zM9 10h6M9 14h6",
   file: "M7 3h7l5 5v13H7zM14 3v5h5", users: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.8c1.8.7 3 2.5 3 5.2",
   plus: "M12 5v14M5 12h14", x: "M6 6l12 12M18 6 6 18", search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.5-3.5", chat: "M4 5h16v11H9l-5 4z",
@@ -2100,7 +2145,7 @@ const UNDO_MS = 20000;   // sync round: after Done, Undo stays offered for 20 s 
 // card's panel, right under the buttons, with the exact reason, until Ali dismisses it or the next press on it succeeds.
 const FAIL = {};
 const failBox = (cid) => { const f = FAIL[cid]; if (!f) return "";
-  return `<div class="ccfail" role="alert">${ic("x", 14)}<div class="ccfailb"><b>Not done: ${esc(f.label)}</b><span>${esc(f.why)}</span><span class="ccfailt">At ${esc(f.t)}. Nothing changed; the card is as it was.</span></div><button type="button" class="btn ghost ccfailx" data-faildismiss="${esc(cid)}">Dismiss</button></div>`; };
+  return `<div class="ccfail" role="alert">${ic("x", 14)}<div class="ccfailb"><b>Not done: ${esc(f.label)}</b><span>${esc(f.why)}</span><span class="ccfailt">At ${esc(f.t)}. ${cid.startsWith("steps:") ? "Your steps stay on the card here; the next change or Save the steps again sends them all." : "Nothing changed; the card is as it was."}</span></div><button type="button" class="btn ghost ccfailx" data-faildismiss="${esc(cid)}">Dismiss</button></div>`; };
 function mark(cid, st, why, label) { if (!cid) return; STAT[cid] = { st, why: why || "", at: Date.now() }; soon();
   if (st === "failed") FAIL[cid] = { label: label || "the last press", why: why || "no reason given", t: new Date().toTimeString().slice(0, 5) };
   if (st === "done") { delete FAIL[cid]; if (cid.startsWith("pick:")) delete PICKS[cid.slice(5)]; }   // sent: the ticks clear; on a failure they stay
@@ -2277,7 +2322,9 @@ function sbDrop(leaf, proj, z) {
   }
 }
 function moveToProject(id, p, beforeId) {
-  const c = cards().find((x) => x.id === id); if (!c || c.kind !== "task") { toast("Only task cards move between projects."); return; }
+  const c = cards().find((x) => x.id === id); if (!c) return;
+  if (c.kind === "class") { moveClass(c, p); return; }
+  if (c.kind !== "task") { toast("This card is still on its way to EX-44: move it in a moment."); return; }
   const tgt = beforeId ? cards().find((x) => x.id === beforeId) : null;
   if (c.project === p) { if (tgt && tgt.col === c.col) moveCard(id, c.col, beforeId); else if (tgt) toast("Inside a project, cards keep the order Waits on you, Doing, Planned, Done; drop it next to one in the same group."); return; }
   const old = c.project || "";
@@ -2288,6 +2335,18 @@ function moveToProject(id, p, beforeId) {
     { reqs: [{ action: "task", op: "set", task: id, field: "project", value: old, target: id }], local: () => { S.proj[id] = old; },
       pend: () => ({ key: "pof:" + id, test: () => { const t = dTask(id); return t && (t.project || "") === old; }, clear: () => { delete S.proj[id]; } }) });
 }
+// round 18 (Ali 29 Nov: "LMM-01, Tue 1 Dec" would not drag into the LMM-01 group): a weekly class card moves like any
+// card. Its group is kept on its Class Kit task, or for a class with none, on EX-44's list of class places.
+function moveClass(c, p) {
+  const old = c.project || "", tid = c.c.task;
+  if (p === old) return;
+  if (!p) { toast("A class card always sits in a group: drop it on one."); return; }
+  S.proj[c.id] = p; FRESH[c.id] = Date.now(); save(); draw();
+  if (!LIVEM()) { toast(`Moved to ${p}.`); return; }
+  const rq = (v) => tid ? { action: "task", op: "set", task: tid, field: "project", value: v, target: c.id } : { action: "task", op: "classproj", class: c.c.key || c.id.replace(/^class-/, ""), value: v, task: "", target: c.id };
+  const at = (v) => ({ key: "pof:" + c.id, test: () => { const k = (D.classes || []).find((x) => x.id === c.id); return k && (k.project || "") === v; }, clear: () => { delete S.proj[c.id]; } });
+  ship(`Move "${c.c.code}, ${c.c.dname} ${c.c.date}" to ${p}`, [rq(p)], at(p), c.id, { reqs: [rq(old)], local: () => { S.proj[c.id] = old; }, pend: () => at(old) });
+}
 const tops = () => { const all = allProjects().filter((p) => !parentOf(p)); const ord = (S.porder || D.porder || []).filter((p) => all.includes(p)); return ord.concat(all.filter((p) => !ord.includes(p)).sort()); };
 const byOrder = (list, ord) => { const o = ord || []; return list.slice().sort((a, b) => { const i = o.indexOf(a), j = o.indexOf(b); return (i < 0 ? 1e6 : i) - (j < 0 ? 1e6 : j) || String(a).localeCompare(String(b)); }); };
 const kids = (p) => byOrder(allProjects().filter((x) => parentOf(x) === p), (S.lorder || {})[p] || (D.lorder || {})[p]);
@@ -2297,7 +2356,7 @@ const inProject = (c, p) => !!c.project && (c.project === p || ancestors(c.proje
 // ---------- cards ----------
 function cards() {
   const out = [];
-  D.classes.forEach((c, i) => out.push({ kind: "class", id: c.id, title: `${c.code} Class Kit`, levels: [c.level || "G"], project: c.project || D.kitproject || "Class Kit", klass: c.code, session: S.sessions[c.id] || c.session || "S-00x", col: c.col, order: i - 50, c }));
+  D.classes.forEach((c, i) => out.push({ kind: "class", id: c.id, title: `${c.code} Class Kit`, levels: [c.level || "G"], project: c.project || ((D.projects || []).includes(c.code) || (D.tree || {})[c.code] ? c.code : D.kitproject || "Class Kit"), klass: c.code, session: S.sessions[c.id] || c.session || "S-00x", col: c.col, order: i - 50, c }));
   D.tasks.forEach((t) => out.push({ kind: "task", id: t.id, title: t.title, levels: t.levels.length ? t.levels : ["G"], project: t.project, klass: t.klass, session: t.session, day: t.day, col: t.col, order: t.order, t }));
   S.added.forEach((a) => out.push({ kind: "own", id: a.id, title: a.title, levels: a.levels && a.levels.length ? a.levels : [a.level || "G"], project: a.project || "", klass: a.klass || "", col: a.col, order: 999, a }));
   out.forEach((c) => { const p = S.pos[c.id]; if (p) { c.col = p.col; c.order = p.order; } if (S.proj[c.id] !== undefined) c.project = S.proj[c.id];
@@ -2422,7 +2481,12 @@ const nowLine = (c) => { const ch = chatOf(c); if (!ch) return null; const pick 
   // sync round: what it is doing now, in its own words, with the time (its last message); the For Ali line when it said nothing
   const tm = (ch.now_at || "").replace(/^\d+ \w+, /, "").replace(/ PKT$/, "");
   return { k: ch.k, w: ch.w, tm, text: ch.k === "you" ? (pick("You can help by") || ch.now) : (ch.now || (ch.k === "done" ? pick("Done") : pick("Left"))) }; };
-const ownSteps = (c) => S.steps[c.id] || [];
+// round 18 (Ali 29 Nov: "steps typed under the scope are part of the task, not extras"): a live task's steps live in
+// tasks.json; S.steps holds a copy only while a save is on its way. The step being typed (S.stepDraft) is saved as the
+// last step after a short pause and on leaving the box, so it shows in the box and not twice.
+const taskSteps = (c) => (c && c.t && c.t.steps) || [];
+const ownSteps = (c) => { if (S.steps[c.id]) return S.steps[c.id]; const l = taskSteps(c), ty = ((S.stepDraft || {})[c.id] || "").trim();
+  return ty && l.length && l[l.length - 1].t === ty ? l.slice(0, -1) : l; };
 const achieved = (c) => (c.t && c.t.achieved && c.t.achieved.length ? c.t.achieved : (S.answers[c.id] ? [S.answers[c.id].text] : []));
 
 // ---------- Needs you: one system with the board ----------
@@ -2438,6 +2502,14 @@ function cardActs(c) {
   const flag = tid || c.kind === "own" ? `<button type="button" class="ccicon sm ccflag${hi ? " on" : ""}" data-pri="${esc(c.id)}" aria-pressed="${hi}" aria-label="${hi ? "High priority: tap for normal" : "Mark high priority"}" title="${hi ? "High priority. Tap to make it normal" : "Tap to mark high priority"}">${ic("flag", 13)}</button>` : "";
   return `<div class="ccacts">${flag}<button type="button" class="ccicon sm ccpen" data-qmenu="${esc(c.id)}" aria-haspopup="dialog" aria-expanded="${U.qmenu === c.id}" aria-label="Edit ${esc(shownTitle(c))}" title="Edit: title, due, priority, notes">${ic("pen", 13)}</button></div>`;
 }
+// round 18 (Ali 29 Nov: the date tile on Class Kit cards is liked): every card with a date gets the same tile; high
+// priority shows as the red edge and a flag on the tile, done as a green tick on the tile and a faded card
+function tileHtml(iso, c) {
+  const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || ""); if (!m) return "";
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])), dn = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"][d.getUTCDay()];
+  const done = c.col === "done", hi = priOf(c) === "high", late = !done && iso < D.today, today = !done && iso === D.today;
+  return `<div class="ccdate${done ? " ok" : ""}${hi ? " hi" : ""}${late ? " late" : ""}${today ? " today" : ""}" title="${done ? "Done" : late ? "Late: it was due " + fd(iso) : "Due " + fd(iso)}${hi ? ", high priority" : ""}"><span>${dn}</span><b class="num">${+m[3]}</b><span>${MON[+m[2] - 1].toUpperCase()}</span>${done ? `<i class="cctilem ok">${ic("check", 11)}</i>` : hi ? `<i class="cctilem hi">${ic("flag", 10)}</i>` : ""}</div>`;
+}
 function cardHtml(c, mark) {
   const m = (n) => (mark ? tm(n) : "");
   const filtered = (U.project && c.project === U.project) || U.lanes;
@@ -2449,31 +2521,32 @@ function cardHtml(c, mark) {
     if (k && k.unplaced.length) kit += st("bad", "not placed", "x", k.unplaced.length);
     if (k && k.files.length) kit += k.sent ? st("done", "sent", "check") : st("you", "not sent");
     const dp = (c.c.date || "").split(" ");
-    return `<div class="cccard cls${priOf(c) === "high" ? " hi" : ""}" draggable="true" tabindex="0" role="button" data-card="${esc(c.id)}" aria-label="${esc(c.title)}">${cardActs(c)}
-      <div class="ccdate"><span>${esc((c.c.dname || "").toUpperCase())}</span><b class="num">${esc(dp[0] || "")}</b><span>${esc((dp[1] || "").toUpperCase())}</span></div>
+    return `<div class="cccard cls${priOf(c) === "high" ? " hi" : ""}${c.col === "done" ? " fade" : ""}" draggable="true" tabindex="0" role="button" data-card="${esc(c.id)}" aria-label="${esc(c.title)}">${cardActs(c)}
+      ${c.c.iso ? tileHtml(c.c.iso, c) : `<div class="ccdate"><span>${esc((c.c.dname || "").toUpperCase())}</span><b class="num">${esc(dp[0] || "")}</b><span>${esc((dp[1] || "").toUpperCase())}</span></div>`}
       <div class="cccbody"><span class="cct">${esc(c.c.code)} Class Kit</span>${m(4)}
       <div class="ccmeta">${c.levels[0] !== "G" ? lvl(c.levels[0]) : ""}${mono(c.session)}</div>
       <div class="ccrow">${statChip(c.id)}${autoChip(c)}${priTag(c)}${c.col === "waiting on Ali" && c.c.task ? waitTag(c, true) : ""}${st(cdk, c.c.cd.charAt(0).toUpperCase() + c.c.cd.slice(1), "clock")}${kit}${m(5)}</div></div></div>`;
   }
   const n = allComments(c).length;
   if (c.col === "done") {   // Done layout: what was achieved first
-    const a = achieved(c);
-    return `<div class="cccard done${isMerged(c) ? " merged" : ""}" draggable="true" tabindex="0" role="button" data-card="${esc(c.id)}" aria-label="${esc(c.title)}">${cardActs(c)}
+    const a = achieved(c), dt = dueOf(c) ? tileHtml(dueOf(c), c) : "";
+    return `<div class="cccard done${dt ? " ccdated fade" : ""}${priOf(c) === "high" ? " hi" : ""}${isMerged(c) ? " merged" : ""}" draggable="true" tabindex="0" role="button" data-card="${esc(c.id)}" aria-label="${esc(c.title)}">${cardActs(c)}${dt}${dt ? `<div class="cccbody">` : ""}
       <div class="ccdt2">${ic(isMerged(c) ? "merge" : "check", 15)}<span class="cct">${esc(shownTitle(c))}</span></div>
       <p class="ccach2">${esc(isMerged(c) ? c.t.merged : a.length ? short(a[0], 140) : "Done")}</p>${STAT[c.id] || autoChip(c) ? `<div class="ccrow">${statChip(c.id)}${autoChip(c)}</div>` : ""}
-      ${meta(c.klass ? mono(c.klass) + (c.session ? mono(c.session) : "") : "")}</div>`;
+      ${meta(c.klass ? mono(c.klass) + (c.session ? mono(c.session) : "") : "")}${dt ? "</div>" : ""}</div>`;
   }
   const due = dueOf(c), nl = nowLine(c), nd = needOf(c);
   const status = nl ? `<div class="ccnow"><span class="dot" style="background:${DOT[nl.k]};width:7px;height:7px"></span><b class="${nl.k === "you" ? "amb" : ""}">${esc(nl.w)}${nl.tm ? `, ${esc(nl.tm)}` : ""}.</b> ${esc(short(nl.text || "", 160))}</div>`
     : `<div class="ccnow"><span class="dot" style="background:var(--ink3);width:7px;height:7px"></span><b>Your task.</b> ${ownSteps(c).length ? `${ownSteps(c).filter((x) => x.d).length} of ${ownSteps(c).length} steps done` : esc(short(scopeOf(c) || "No scope written yet.", 90))}</div>`;
   let foot = statChip(c.id) + autoChip(c) + priTag(c) + (c.col === "waiting on Ali" ? waitTag(c, true) : "");
   if (nd) foot += isCleared(nd) ? st("done", "You answered", "check") : `<button type="button" class="pill tgx ccstatbtn" data-need="${esc(nd.chat)}" style="background:var(--amber-d);color:var(--amber)">${ic("bolt", 12)}Needs you</button>`;
-  if (due) foot += due === D.today ? st("you", "Due today", "cal") : gr("Due " + fd(due), "cal");
+  if (due) foot += due === D.today ? st("you", "Due today", "cal") : due < D.today ? st("you", "Late", "cal") : "";   // the tile shows the date
   if (c.kind === "own") foot += st("you", "Your card", "plus");
   const right = (c.t && c.t.chats.length ? `<span class="cccount" title="${c.t.chats.length} chat">${ic("chat", 13)}${c.t.chats.length}</span>` : "") + (n ? `<span class="cccount" title="${n} comments">${ic("note", 13)}${n}</span>` : "");
-  return `<div class="cccard${priOf(c) === "high" ? " hi" : ""}" draggable="true" tabindex="0" role="button" data-card="${esc(c.id)}" aria-label="${esc(c.title)}">${cardActs(c)}
+  const dt = due ? tileHtml(due, c) : "";
+  return `<div class="cccard${dt ? " ccdated" : ""}${priOf(c) === "high" ? " hi" : ""}" draggable="true" tabindex="0" role="button" data-card="${esc(c.id)}" aria-label="${esc(c.title)}">${cardActs(c)}${dt}${dt ? `<div class="cccbody">` : ""}
     ${meta(c.klass ? mono(c.klass) + (c.session ? mono(c.session) : "") : "")}<span class="cct">${esc(shownTitle(c))}</span>${m(4)}
-    ${status}${foot || right ? `<div class="ccfoot"><div class="ccrow">${foot}${foot ? m(5) : ""}</div><div class="ccrow ccright">${right}${right ? m(6) : ""}</div></div>` : ""}</div>`;
+    ${status}${foot || right ? `<div class="ccfoot"><div class="ccrow">${foot}${foot ? m(5) : ""}</div><div class="ccrow ccright">${right}${right ? m(6) : ""}</div></div>` : ""}${dt ? "</div>" : ""}</div>`;
 }
 
 function colInner(k, cs, marks) {
@@ -2506,8 +2579,34 @@ const KDOT = { "waiting on Ali": "you", doing: "chat", planned: "park", done: "d
 function leafHtml(c) {
   const k = c.col === "doing" && nowLine(c) && nowLine(c).k === "you" ? "you" : KDOT[c.col];
   const label = c.kind === "class" ? `${c.c.code}, ${c.c.dname} ${c.c.date}` : shownTitle(c);
-  return `<div class="ccleafw" data-leaf="${esc(c.id)}" draggable="${c.kind === "task" || window.__CCSANDBOX ? "true" : "false"}"><button type="button" class="ccleaf l-${k}${isMerged(c) ? " merged" : ""}" data-open="${esc(c.id)}" title="${esc(label + " · " + CNAME[c.col] + (nowLine(c) && c.col !== "done" ? ": " + nowLine(c).text : ""))}"><span class="dot" style="background:${DOT[k] || "var(--ink3)"};width:7px;height:7px"></span><span class="cclt">${esc(short(label, 44))}</span></button>${statChip(c.id)}${window.__CCSANDBOX && c.kind !== "class" ? `<button type="button" class="ccx cccp" data-copy-card="${esc(c.id)}" aria-label="Copy ${esc(label)}" title="Make a copy here, then drag it where it should also be">${ic("copy", 12)}</button>` : ""}${window.__CCSANDBOX ? `<button type="button" class="ccx" data-del-card="${esc(c.id)}" aria-label="Delete ${esc(label)} from this arrangement" title="Delete (Undo brings it back)">${ic("x", 12)}</button>` : ""}</div>`;
+  return `<div class="ccleafw" data-leaf="${esc(c.id)}" draggable="${c.kind === "own" && !window.__CCSANDBOX ? "false" : "true"}"><button type="button" class="ccleaf l-${k}${isMerged(c) ? " merged" : ""}" data-open="${esc(c.id)}" title="${esc(label + " · " + CNAME[c.col] + (nowLine(c) && c.col !== "done" ? ": " + nowLine(c).text : ""))}"><span class="dot" style="background:${DOT[k] || "var(--ink3)"};width:7px;height:7px"></span><span class="cclt">${esc(short(label, 44))}</span></button>${statChip(c.id)}${window.__CCSANDBOX && c.kind !== "class" ? `<button type="button" class="ccx cccp" data-copy-card="${esc(c.id)}" aria-label="Copy ${esc(label)}" title="Make a copy here, then drag it where it should also be">${ic("copy", 12)}</button>` : ""}${window.__CCSANDBOX ? `<button type="button" class="ccx" data-del-card="${esc(c.id)}" aria-label="Delete ${esc(label)} from this arrangement" title="Delete (Undo brings it back)">${ic("x", 12)}</button>` : ""}</div>`;
 }
+// round 18 (Ali 29 Nov): a card in Single tasks says why it is there, and where it would fit, one click away
+function singleHtml(c) {
+  const g = c.t && c.t.place, ps = allProjects();
+  const opts = g ? (g.opts || []).filter((p) => ps.includes(p)).slice(0, 3) : [];
+  const why = c.kind === "own" ? "made here a moment ago, on its way to EX-44" : g && g.p ? "no project yet. " + g.why.charAt(0).toUpperCase() + g.why.slice(1) : g ? "no project yet: " + g.why : "no project yet";
+  return `<div class="ccsingle">${leafHtml(c)}<div class="ccwhy"><span class="lab">${ic("info", 11)}Single task: ${esc(why)}.</span>${opts.map((p, i) => `<button type="button" class="btn sm${i === 0 && g.sure ? " you" : " ghost"}" data-place="${esc(c.id)}" data-pto="${esc(p)}" title="Put it in ${esc(pathOf(p))}">${ic("layers", 12)}${opts.length > 1 || !g.sure ? "" : "Put it in "}${esc(pathOf(p))}</button>`).join("")}${opts.length && !g.sure ? `<span class="lab">Not sure: pick one, or drag it.</span>` : ""}</div></div>`;
+}
+// the layer menu and the keyboard move list float over the page, never inside the project box (Ali 29 Nov)
+function floatMenu() {
+  if (U.pmenu != null) { const p = U.pmenu;
+    return `<div class="ccpmenu ccfloat" role="menu" data-pfloat aria-label="${esc(p)}"><button type="button" role="menuitem" data-pplus="${esc(p)}">${ic("plus", 13)}A task here</button><button type="button" role="menuitem" data-psub="${esc(p)}">${ic("layers", 13)}A sub-layer</button><button type="button" role="menuitem" data-prename="${esc(p)}">${ic("pen", 13)}Rename it</button><button type="button" role="menuitem" data-pedit="${esc(p)}">${ic("tree", 13)}Move it, or set its level</button>${window.__CCSANDBOX ? `<button type="button" role="menuitem" data-del-proj="${esc(p)}">${ic("trash", 13)}Delete this layer</button>` : ""}</div>`; }
+  if (U.pmove) { const c = cards().find((x) => x.id === U.pmove); if (!c) return "";
+    const all = []; const walk = (p, d) => { if (d > 12) return; all.push(p); kids(p).forEach((k) => walk(k, d + 1)); }; tops().forEach((p) => walk(p, 0));
+    const q = (U.pmoveq || "").toLowerCase(), list = all.filter((p) => p !== c.project && (!q || pathOf(p).toLowerCase().includes(q))).slice(0, 12);
+    return `<div class="ccpmenu ccfloat ccmovel" role="menu" data-pfloat aria-label="Move ${esc(shownTitle(c))}"><span class="lab">Move "${esc(short(c.kind === "class" ? `${c.c.code}, ${c.c.dname} ${c.c.date}` : shownTitle(c), 30))}" to</span><input data-pmoveq value="${esc(U.pmoveq || "")}" placeholder="Type to find a group" aria-label="Find a group">${list.map((p) => `<button type="button" role="menuitem" data-pmoveto="${esc(p)}">${ic("layers", 13)}${esc(pathOf(p))}</button>`).join("")}${c.kind !== "class" && c.project ? `<button type="button" role="menuitem" data-pmoveto="">${ic("star", 13)}Single tasks</button>` : ""}${list.length ? "" : `<span class="lab">No group by that name.</span>`}</div>`; }
+  return "";
+}
+function placeFloat(root) {
+  const m = root && root.querySelector("[data-pfloat]"); if (!m) return;
+  const b = U.pmenu != null ? [...root.querySelectorAll("[data-pmenu]")].find((x) => x.dataset.pmenu === U.pmenu && x.offsetParent) : [...root.querySelectorAll("[data-leaf]")].find((x) => x.dataset.leaf === U.pmove);
+  if (!b) { m.remove(); return; }
+  const r = b.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight, W = window.innerWidth, H = window.innerHeight;
+  let top = r.bottom + 6; if (top + h > H - 8) top = Math.max(8, r.top - h - 6);
+  m.style.top = top + "px"; m.style.left = Math.max(8, Math.min(r.left, W - w - 8)) + "px";
+}
+window.addEventListener("scroll", () => { if ((U.pmenu != null || U.pmove) && host) placeFloat(host); }, true);
 function addLeaf(p) {
   if (U.ptitle === p) return `<label class="ccleaf typing"><span class="dot" style="background:var(--ink3);width:7px;height:7px"></span><input data-ptitle="${esc(p)}" placeholder="Title of the new task" aria-label="New task in ${esc(p)}" value="${esc(U.ptext || "")}"><span class="cckbd">Enter: add details</span></label>`;
   return `<button type="button" class="ccaddbtn" data-pplus="${esc(p)}">${ic("plus", 13)}Add a task here</button>`;
@@ -2552,7 +2651,7 @@ function fitMap(root) {
     if (br.scrollWidth > br.clientWidth + 1) pj.classList.add("tighter");
   });
 }
-let wlT = 0; window.addEventListener("resize", () => { cancelAnimationFrame(wlT); wlT = requestAnimationFrame(() => { if (U.view === "projects" && host) { fitMap(host); wireLines(host); } }); });
+let wlT = 0; window.addEventListener("resize", () => { cancelAnimationFrame(wlT); wlT = requestAnimationFrame(() => { if (U.view === "projects" && host) { fitMap(host); wireLines(host); placeFloat(host); } }); });
 function projectsHtml(all) {
   // sync round (Ali 25 Nov: move tasks around, rename in place, deeper layers, as fluid as the board). A tree of any depth:
   // each layer folds by its own button, its name renames in place, a plus adds a task or a sub-layer right there; drag a
@@ -2574,9 +2673,9 @@ function projectsHtml(all) {
     const fold = !!S.pfold[p];
     // Ali's notes of 27 Nov: no hidden buttons holding width. The whole tag drags; one small "more"
     // button, laid over the tag's corner, opens the layer's menu (add a task, add a sub-layer, settings).
-    const head = `<div class="ccsubh" data-player="${esc(p)}"${U.prename === p ? "" : ` draggable="true" data-pdrag="${esc(p)}" title="Drag into another layer"`}><button type="button" class="ccicon sm ccfold" data-pfold="${esc(p)}" aria-expanded="${!fold}" aria-label="${fold ? "Unfold" : "Fold"} ${esc(p)}" title="${fold ? "Unfold" : "Fold"}">${ic("chev", 12)}</button>${nameBtn(p, "sub")}<span class="num">${every.length}</span>${statChip("proj:" + p)}
+    const head = `<div class="ccsubh" data-player="${esc(p)}"${U.prename === p ? "" : ` draggable="true" data-pdrag="${esc(p)}" title="Drag into another layer"`}><button type="button" class="ccicon sm ccfold" data-pfold="${esc(p)}" aria-expanded="${!fold}" aria-label="${fold ? "Unfold" : "Fold"} ${esc(p)}" title="${fold ? "Unfold" : "Fold"}">${ic("chev", 12)}</button>${nameBtn(p, "sub")}<span class="num ccpn" title="${every.length} ${every.length === 1 ? "card" : "cards"} in ${esc(p)}">${every.length}</span>${statChip("proj:" + p)}
       <button class="ccicon sm cclmore" type="button" data-pmenu="${esc(p)}" aria-expanded="${U.pmenu === p}" aria-haspopup="menu" aria-label="Add to ${esc(p)}, or its settings" title="Add a task or a sub-layer, or settings">${ic("more", 14)}</button>
-      ${U.pmenu === p ? `<div class="ccpmenu cclmenu" role="menu"><button type="button" role="menuitem" data-pplus="${esc(p)}">${ic("plus", 13)}A task here</button><button type="button" role="menuitem" data-psub="${esc(p)}">${ic("layers", 13)}A sub-layer</button><button type="button" role="menuitem" data-pedit="${esc(p)}">${ic("pen", 13)}Move it, or set its level</button>${window.__CCSANDBOX ? `<button type="button" role="menuitem" data-del-proj="${esc(p)}">${ic("trash", 13)}Delete this layer</button>` : ""}</div>` : ""}</div>`;
+</div>`;
     const empty = !own.length && !subs.length && U.ptitle !== p && U.psub !== p && !FRESH["proj:" + p];   // an empty layer is one quiet line
     // laptop (Ali 25 Nov on the canvas: "older one except it can house more layers; it grows like a flowchart"): the
     // header is a node and its parts branch out to its right, layer after layer; the phone keeps the stacked tree
@@ -2592,17 +2691,17 @@ function projectsHtml(all) {
     const lv = [...new Set(plevels(p).concat(every.flatMap((c) => c.levels)))].filter((l) => l !== "G");
     return `<section class="ccpj${fold ? " folded" : ""}" data-pbox="${esc(p)}"><div class="ccroot" data-player="${esc(p)}">
       <div class="ccrow" style="flex-wrap:nowrap"><span class="ccgrip" draggable="true" data-pgrip="${esc(p)}" title="Drag to arrange, or onto a layer to put it inside" aria-label="Drag ${esc(p)}">${ic("grip", 14)}</span>${nameBtn(p, "ccpjt")}<span style="flex:1"></span>${statChip("proj:" + p)}<button class="ccicon" type="button" data-pfold="${esc(p)}" aria-expanded="${!fold}" aria-label="${fold ? "Unfold" : "Fold"} ${esc(p)}" title="${fold ? "Unfold" : "Fold"}">${ic("chev", 13)}</button><button class="ccicon" type="button" data-pedit="${esc(p)}" aria-label="Project settings" title="Move it inside another project, or set its level">${ic("pen", 13)}</button>${window.__CCSANDBOX ? `<button class="ccicon ccx2" type="button" data-del-proj="${esc(p)}" aria-label="Delete ${esc(p)}" title="Delete this project (its parts become single tasks or top projects; Undo brings it back)">${ic("trash", 13)}</button>` : ""}</div>
-      <div class="ccrow">${lv.map(lvl).join("")}${st("done", "done", "check", `${done}/${every.length}`)}${you ? st("you", "wait on you", "", you) : ""}</div>
+      <div class="ccrow ccpcounts">${lv.map(lvl).join("")}<span class="ccpc"><b class="num">${every.length}</b> ${every.length === 1 ? "card" : "cards"}</span><span class="ccpc ok"><b class="num">${done}</b> done</span>${you ? `<span class="ccpc you"><b class="num">${you}</b> wait on you</span>` : ""}</div>
       <div class="ccbar"><i style="width:${every.length ? Math.round(done * 100 / every.length) : 0}%"></i></div>
       <div class="ccrow ccrootacts"><button class="btn ghost sm" type="button" data-pplus="${esc(p)}">${ic("plus", 12)}Task</button><button class="btn ghost sm" type="button" data-psub="${esc(p)}">${ic("layers", 12)}Sub-layer</button></div>
       <button class="ccrplus" type="button" data-pmenu="${esc(p)}" aria-expanded="${U.pmenu === p}" aria-label="Add to ${esc(p)}" title="Add a task or a sub-layer">${ic("plus", 13)}</button>
-      ${U.pmenu === p ? `<div class="ccpmenu" role="menu"><button type="button" role="menuitem" data-pplus="${esc(p)}">${ic("plus", 13)}A task here</button><button type="button" role="menuitem" data-psub="${esc(p)}">${ic("layers", 13)}A sub-layer</button></div>` : ""}</div>
+</div>
       <div class="ccbranches">${fold ? `<span class="lab">${every.length} tasks folded in. Unfold to see them.</span>` : body(p, own, subs, 0).replace(/^<div class="ccleaves"/, '<div class="ccleaves top"')}</div></section>`;
   };
   const singles = shown.filter((c) => !c.project);
-  return `<section class="panel ccmapv"><div class="ccmaph"><b>Projects</b><span class="lab">Click a name to rename it. Drag a task onto a layer, or before another task. Drag a layer by its grip into another. Each layer folds by its arrow.</span>${window.__CCSANDBOX ? `<span class="ccsbline" data-sbline>${esc(sbLine())}</span><button type="button" class="btn ghost sm" data-act="sbreset">Start again from EX-44's list</button>` : ""}</div>
+  return `<section class="panel ccmapv"><div class="ccmaph"><b>Projects</b><span class="lab">Drag any card onto a group, or before another card. Click a name to rename it. Keys: Tab to a card, M moves it.</span>${window.__CCSANDBOX ? `<span class="ccsbline" data-sbline>${esc(sbLine())}</span><button type="button" class="btn ghost sm" data-act="sbreset">Start again from EX-44's list</button>` : ""}</div>
     ${tops().map(box).join("")}
-    ${singles.length || U.ptitle === "" ? `<section class="ccpj" data-pbox=""><div class="ccroot" data-player=""><div class="ccrow"><span class="ccgrip" style="visibility:hidden">${ic("grip", 14)}</span><span class="ccpjt">Single tasks</span></div><div class="ccrow">${gr("parts", "", singles.length)}</div><div class="ccrow ccrootacts"><button class="btn ghost sm" type="button" data-pplus="">${ic("plus", 12)}Task</button></div><button class="ccrplus" type="button" data-pplus="" aria-label="Add a single task" title="Add a single task">${ic("plus", 13)}</button></div><div class="ccbranches"><div class="ccleaves top" data-player="">${sortedIn("", singles).map(leafHtml).join("")}${addLeaf("")}</div></div></section>` : ""}</section>`;
+    ${singles.length || U.ptitle === "" ? `<section class="ccpj" data-pbox=""><div class="ccroot" data-player=""><div class="ccrow"><span class="ccgrip" style="visibility:hidden">${ic("grip", 14)}</span><span class="ccpjt">Single tasks</span></div><div class="ccrow ccpcounts"><span class="ccpc"><b class="num">${singles.length}</b> ${singles.length === 1 ? "card" : "cards"} with no project</span></div><div class="ccrow ccrootacts"><button class="btn ghost sm" type="button" data-pplus="">${ic("plus", 12)}Task</button></div><button class="ccrplus" type="button" data-pplus="" aria-label="Add a single task" title="Add a single task">${ic("plus", 13)}</button></div><div class="ccbranches"><div class="ccleaves top ccsingles" data-player="">${sortedIn("", singles).map(singleHtml).join("")}${addLeaf("")}</div></div></section>` : ""}${floatMenu()}</section>`;
 }
 
 // ---------- the week: a progress slider over the days (round 8 option A, Ali's pick 24 Nov) ----------
@@ -2836,11 +2935,11 @@ function drawerHtml(c, marks) {
       body += pickBlock(c, t.chats[0]);
     } else if (!ch && !done) {
       const stp = ownSteps(c);
+      if (S.steps[c.id] && liveTask(c.id) && !STEPQ[c.id] && !STEPT[c.id] && !LP["steps:" + c.id] && !(STAT["steps:" + c.id] && STAT["steps:" + c.id].st !== "done") && stepKey(stepsNow(c.id)) !== stepKey(taskSteps(c))) stepsSoon(c.id);   // steps kept only in this browser before round 18 go to EX-44 too
       body += `<section class="dsec"><span class="lab">Scope</span>${scopeOf(c) ? `<p style="margin:0;font-size:14px">${esc(scopeOf(c))}</p>` : `<div><button class="btn ghost" type="button" data-act="edit">${ic("pen")}Write its scope</button></div>`}</section>
-        <section class="dsec"><span class="lab">Steps${stp.length ? num(`${stp.filter((s) => s.d).length} of ${stp.length}`) : ""}</span>
-        ${stp.map((s, i) => `<label class="ccck${s.d ? " on" : ""}"><input type="checkbox" data-step="${i}"${s.d ? " checked" : ""}><span>${esc(s.t)}</span>${!s.sent && liveTask(c.id) ? `<span class="pill tgx ccunsentp" title="Only in this browser: press Send to EX-44 as notes above">Not sent yet</span>` : ""}<button class="btn ghost" type="button" data-delstep="${i}" aria-label="Remove step" style="height:24px;padding:0 6px;margin-left:auto">${ic("x", 12)}</button></label>`).join("")}
-        <span class="ccunsent" data-stepmark${((S.stepDraft || {})[c.id] || "").trim() && liveTask(c.id) ? "" : " hidden"}>${ic("clock", 12)}Not added yet: press Add step, or it goes with Save or Start a chat</span>
-        <div style="display:flex;gap:6px"><label class="srch" style="flex:1">${ic("plus")}<input type="text" data-newstep placeholder="Add a step" aria-label="Add a step" value="${esc((S.stepDraft || {})[c.id] || "")}"></label><button class="btn" type="button" data-act="step">Add step</button></div>
+        <section class="dsec ccstepsec"><span class="lab">Steps${stp.length ? num(`${stp.filter((s) => s.d).length} of ${stp.length}`) : ""}<span data-stepmark>${stepMark(c.id)}</span></span>
+        ${stp.map((s, i) => `<label class="ccck${s.d ? " on" : ""}"><input type="checkbox" data-step="${i}"${s.d ? " checked" : ""}><span>${esc(s.t)}</span><button class="btn ghost" type="button" data-delstep="${i}" aria-label="Remove step" style="height:24px;padding:0 6px;margin-left:auto">${ic("x", 12)}</button></label>`).join("")}
+        <div style="display:flex;gap:6px"><label class="srch" style="flex:1">${ic("plus")}<input type="text" data-newstep placeholder="Add a step" aria-label="Add a step" value="${esc((S.stepDraft || {})[c.id] || "")}"></label><button class="btn" type="button" data-act="step">Add step</button></div>${failBox("steps:" + c.id)}${FAIL["steps:" + c.id] ? `<div><button class="btn" type="button" data-act="stepsretry">${ic("undo")}Save the steps again</button></div>` : ""}
         ${startGroup("Start a chat for this")}</section>`;
     }
     if (!isMerged(c)) body += chatsBlock(c);
@@ -2848,7 +2947,7 @@ function drawerHtml(c, marks) {
   }
   const sx = STAT[c.id], sline = (sx && sx.st !== "failed" ? `<div class="ccstatline">${statChip(c.id)}<span class="lab">${esc(sx.st === "sending" ? "On its way to EX-44: 2 seconds to undo, then about 5 seconds." : sx.st === "done" ? "EX-44 has it." : sx.st === "failed" ? "Not done: " + sx.why : "Taken back.")}</span></div>` : "") + failBox(c.id);
   return `<div class="scrim" data-act="close"></div><aside class="drawer ccdrw" aria-label="Card opened"><header class="dhd">${head}${sline}</header>
-    <div class="dbd" id="ccdbd-${esc(c.id)}-${esc(U.tab)}">${body}<p class="lab" style="margin:0">${LIVEM() ? "Every change here goes to EX-44 and shows in What you pressed. Steps, session numbers and the order of top projects stay in this browser." : "Buttons with a dotted edge ask a chat or la57 to act, so they work on the real EX-44 home. Everything else works here and is kept in this browser."}</p></div></aside>`;
+    <div class="dbd" id="ccdbd-${esc(c.id)}-${esc(U.tab)}">${body}<p class="lab" style="margin:0">${LIVEM() ? "Every change here goes to EX-44 and shows in What you pressed, steps too. Session numbers and the order of top projects stay in this browser." : "Buttons with a dotted edge ask a chat or la57 to act, so they work on the real EX-44 home. Everything else works here and is kept in this browser."}</p></div></aside>`;
 }
 
 // ---------- the quick edit (27 Nov notes): the pen on any card ----------
@@ -2960,7 +3059,7 @@ function draw() {
     ${openC ? drawerHtml(openC, marks) : ""}${U.form ? formOut(U.form) : ""}${U.qmenu ? qmenuHtml() : ""}
     ${U.toast ? `<div class="toast" role="status"><span>${esc(U.toast)}</span>${U.toastUndo && UNDO[U.toastUndo] ? `<button type="button" class="btn ghost ccundo" data-undo="${esc(U.toastUndo)}">${ic("undo")}Undo</button>` : ""}</div>` : ""}</div>`, true);
   glide(host); U.slideFrom = null;
-  if (U.view === "projects") { fitMap(host); wireLines(host); setTimeout(() => { fitMap(host); wireLines(host); }, 250); if (document.fonts && !wireLines.f) { wireLines.f = 1; document.fonts.ready.then(() => { fitMap(host); wireLines(host); }); } }
+  if (U.view === "projects") { placeFloat(host); fitMap(host); wireLines(host); setTimeout(() => { fitMap(host); wireLines(host); }, 250); if (document.fonts && !wireLines.f) { wireLines.f = 1; document.fonts.ready.then(() => { fitMap(host); wireLines(host); }); } }
   if (host.querySelector(".cctl2")) U.weekFrom = Math.round((all.filter((c) => !isMerged(c) && c.col === "done").length) * 100 / (all.filter((c) => !isMerged(c)).length || 1));
   if (keepC) { const c2 = host.querySelector("[data-comment]"); if (c2 && document.activeElement !== c2) { c2.focus(); c2.setSelectionRange(c2.value.length, c2.value.length); } }
   nav();
@@ -3091,7 +3190,7 @@ const liveTask = (cid) => { const c = cards().find((x) => x.id === cid); return 
 function unsentOf(cid) {
   if (!liveTask(cid)) return { steps: [], draft: "" };
   const sd = ((S.stepDraft || {})[cid] || "").trim();   // Round 17b: a step typed but never added (no Enter) waits here too
-  return { pending: sd, steps: (S.steps[cid] || []).filter((x) => !x.sent).map((x) => x.t).concat(sd ? [sd] : []), draft: ((S.drafts || {})[cid] || U.draft[cid] || "").trim() ? ((S.drafts || {})[cid] || U.draft[cid]) : "" };
+  return { pending: sd, steps: [], draft: ((S.drafts || {})[cid] || U.draft[cid] || "").trim() ? ((S.drafts || {})[cid] || U.draft[cid]) : "" };
 }
 function wordsSent(cid, steps, comments) {
   const sd = ((S.stepDraft || {})[cid] || "").trim();
@@ -3110,10 +3209,41 @@ function sendWords(cid, steps, comments, what) {
 }
 const markDraft = () => { const m = host && host.querySelector("[data-draftmark]"); if (m) m.hidden = !((U.draft[U.open] || "").trim() && LIVEM()); };
 function unsentBlock(c) {
-  const uw = unsentOf(c.id); if (!uw.steps.length && !uw.draft) return "";
-  return `<section class="dsec ccunsentb" role="status"><span class="lab">${ic("clock", 12)}Not sent yet: only in this browser</span>
-    ${uw.steps.map((t) => `<div class="ccunsentr">${t === uw.pending ? "Step typed, not added yet" : "Step"}: ${esc(short(t, 160))}</div>`).join("")}${uw.draft ? `<div class="ccunsentr">Comment not posted: ${esc(short(uw.draft, 160))}</div>` : ""}
-    <div class="ccrow"><button class="btn you" type="button" data-act="flush">${ic("bolt")}Send to EX-44 as notes</button><span class="lab">Starting a chat sends them first by itself.</span></div>${failBox("words:" + c.id)}</section>`;
+  const uw = unsentOf(c.id); if (!uw.draft) return "";
+  return `<section class="dsec ccunsentb" role="status"><span class="lab">${ic("clock", 12)}Comment not posted yet: only in this browser</span>
+    <div class="ccunsentr">${esc(short(uw.draft, 160))}</div>
+    <div class="ccrow"><button class="btn you" type="button" data-act="flush">${ic("bolt")}Post it</button><span class="lab">Starting a chat posts it first by itself.</span></div>${failBox("words:" + c.id)}</section>`;
+}
+const STEPQ = {}, STEPT = {};
+const stepKey = (l) => JSON.stringify((l || []).map((x) => ({ t: String(x.t).trim(), d: !!x.d })));
+function stepsNow(cid) {   // every step the card shows, the one being typed last
+  const c = cards().find((x) => x.id === cid); if (!c) return [];
+  const ty = ((S.stepDraft || {})[cid] || "").trim();
+  return ownSteps(c).map((x) => ({ t: x.t, d: !!x.d })).concat(ty ? [{ t: ty, d: false }] : []);
+}
+function saveSteps(cid) {
+  clearTimeout(STEPT[cid]); delete STEPT[cid];
+  const c = liveTask(cid); save(); if (!c) return;
+  const list = stepsNow(cid), key = stepKey(list);
+  if (key === stepKey(taskSteps(c)) && !STEPQ[cid]) { if (S.steps[cid]) { delete S.steps[cid]; save(); } return; }
+  if (STEPQ[cid]) { STEPQ[cid].again = key; return; }
+  if (LP["steps:" + cid] && LP["steps:" + cid].k2 === key) return;   // this very list is saved; EX-44's feed shows it soon   // one save at a time; the newest list goes next
+  STEPQ[cid] = { key };
+  const done = () => { const q = STEPQ[cid]; delete STEPQ[cid]; if (q && q.again && q.again !== key) saveSteps(cid); };
+  ship(`Save the steps of "${shownTitle(c)}"`, [{ action: "task", op: "steps", task: cid, steps: list, target: cid }],
+    { key: "steps:" + cid, k2: key, test: () => stepKey((dTask(cid) || {}).steps) === key, clear: () => { if (S.steps[cid] && stepKey(stepsNow(cid)) === stepKey((dTask(cid) || {}).steps)) delete S.steps[cid]; } },
+    "steps:" + cid, { then: done, fail: () => { delete STEPQ[cid]; } });
+}
+const stepsSoon = (cid) => { clearTimeout(STEPT[cid]); STEPT[cid] = setTimeout(() => saveSteps(cid), 1200); };
+// change the list: a working copy first (shown at once), then saved
+function editSteps(cid, fn, quiet) { const c = cards().find((x) => x.id === cid); if (!c) return; const l = ownSteps(c).map((x) => ({ t: x.t, d: !!x.d })); fn(l); S.steps[cid] = l; save(); if (!quiet) draw(); saveSteps(cid); }
+function commitStep(cid, quiet) {   // Enter, Add step or leaving the box: the typed step joins the list
+  const ty = ((S.stepDraft || {})[cid] || "").trim(); if (!ty) return false;
+  delete S.stepDraft[cid]; editSteps(cid, (l) => l.push({ t: ty, d: false }), quiet); return true;
+}
+function stepMark(cid) {
+  const x = STAT["steps:" + cid]; if (!x || x.st === "failed" || x.st === "undone") return STEPT[cid] ? `<span class="ccsavem">${ic("clock", 11)}Saving</span>` : "";
+  return x.st === "sending" ? `<span class="ccsavem">${ic("clock", 11)}Saving</span>` : `<span class="ccsavem ok">${ic("check", 11)}Saved</span>`;
 }
 const pickNotes = (c) => ((c.t && c.t.comments) || []).filter((m) => m.n).slice().reverse();
 function pickBlock(c, ch) {
@@ -3212,9 +3342,10 @@ function machine(label, el) {
     const p = pkNow(), r = pkAccts().find((x) => x.tag === p.acct);
     if (!r || r.pz || r.out) { toast(r && r.pz ? `${p.acct} is paused (${r.pz}): pick another account.` : `${p.acct} cannot take a chat now: pick another account.`); return true; }
     const col0 = c.col, uw = unsentOf(c.id);   // Round 17: words not sent yet go first, as notes in the same press, so the chat's brief has them
-    const flush = uw.steps.map((t) => ({ kind: "step", text: "Step: " + t })).concat(uw.draft ? [{ kind: "comment", text: uw.draft }] : []);
-    ship(`Start a chat for "${shownTitle(c)}" on ${p.acct} with ${pkName(p.model)}, ${p.effort} effort`, flush.map((x) => Object.assign({ action: "task", op: "note", task: c.id, text: x.text, target: c.id }, x.kind === "step" ? { kind: "step" } : {})).concat([Object.assign({ action: "task-chat", task: c.id, account: p.acct, model: p.model, effort: p.effort, target: c.id }, flush.length ? { flush } : {})]), null, c.id,
-      { then: () => wordsSent(c.id, uw.steps, uw.draft ? [uw.draft] : []),
+    const flush = uw.draft ? [{ kind: "comment", text: uw.draft }] : [];
+    commitStep(c.id); const steps = stepsNow(c.id);   // round 18: every step, the typed one too, goes in the same request, so the brief has them all
+    ship(`Start a chat for "${shownTitle(c)}" on ${p.acct} with ${pkName(p.model)}, ${p.effort} effort`, flush.map((x) => Object.assign({ action: "task", op: "note", task: c.id, text: x.text, target: c.id }, x.kind === "step" ? { kind: "step" } : {})).concat([Object.assign({ action: "task-chat", task: c.id, account: p.acct, model: p.model, effort: p.effort, target: c.id, steps }, flush.length ? { flush } : {})]), null, c.id,
+      { then: () => wordsSent(c.id, [], uw.draft ? [uw.draft] : []),
         reqs: (reason) => { const m = /started (\S+)/.exec(reason || ""); return m ? [{ action: "close", target: m[1] }, { action: "task", op: "unlink", task: c.id, chat: m[1], target: c.id }].concat(col0 !== "doing" ? [{ action: "task", op: "move", task: c.id, state: col0, target: c.id }] : []) : []; } });
     U.pk = null;
     toast(`Sent: EX-44 starts a ${pkName(p.model)} chat (${p.effort} effort) for this task on ${p.acct}, links it here and moves the card to Doing.`); return true; }
@@ -3329,7 +3460,7 @@ function saveForm() {
     const oldP = c0 ? priOf(c0) : "", oldW = c0 ? waitOf(c0) : "";
     S.edits[f.id] = Object.assign({}, S.edits[f.id], { title: o.title.trim(), levels: o.levels, project, klass: o.klass, due: o.due, scope: o.scope, priority: o.priority || "", wait: o.wait || "" });
     const c = cards().find((x) => x.id === f.id); U.form = null; save();
-    if (c && c.kind === "task" && LIVEM()) { const uw0 = unsentOf(f.id); if (uw0.steps.length || uw0.draft) setTimeout(() => sendWords(f.id, uw0.steps, uw0.draft ? [uw0.draft] : [], "Words kept on"), 0); }   // Round 17b: Save sends what waits
+    if (c && c.kind === "task" && LIVEM()) { const uw0 = unsentOf(f.id); commitStep(f.id); saveSteps(f.id); if (uw0.draft) setTimeout(() => sendWords(f.id, [], [uw0.draft], "Words kept on"), 0); }   // Round 17b: Save sends what waits
     if (c && c.kind === "task" && LIVEM()) {
       const T = (field, value) => ({ action: "task", op: "set", task: f.id, field, value, target: f.id });
       // the weekly deck keeps its session number (MS-0nn) in its title: a rename keeps it unless Ali typed another
@@ -3366,21 +3497,21 @@ function saveForm() {
   S.added.push({ id, priority: o.priority || "", wait: o.wait || "", title: o.title.trim(), col: o.col, levels: o.levels, project, klass: o.klass, due: o.due, scope: o.scope, at: nowStamp() });
   if (LIVEM()) {
     const steps0 = (o.steps || "").split("\n").map((x) => x.trim()).filter(Boolean);
-    const scope = (o.scope || "") + (steps0.length ? (o.scope ? "\n" : "") + "First steps:\n" + steps0.map((x, i) => (i + 1) + ". " + x).join("\n") : "");
+    const scope = o.scope || "";   // round 18 (Ali 29 Nov): the first steps are the card's steps, not words in its scope
     const title = o.title.trim();
     const pnew = S.pnew.find((x) => x.name === project && !(D.projects || []).includes(project));   // a project typed in the task form
     const newUndo = { reqs: (reason) => { const m = /added (\S+)/.exec(reason || ""), t = m ? { id: m[1] } : (D.tasks || []).find((x) => x.title === title);
         return (t ? [{ action: "task", op: "shelve", task: t.id, target: t.id }] : []).concat(pnew ? [{ action: "task", op: "unproject", project, target: "new" }] : []); },
       local: (reason) => { const m = /added (\S+)/.exec(reason || ""); if (m) S.removed[m[1]] = 1; } };
-    ship(`New task "${title}"`, (pnew ? [{ action: "task", op: "project", project, value: "", level: pnew.levels || [], target: "new" }] : []).concat([Object.assign({ action: "task", op: "add", title, state: o.col, level: o.levels, project: project || "", class: o.klass || "", scope, due: o.due || "", priority: o.priority || "", wait: o.wait || "", target: "new" }, fromReq)]),
+    ship(`New task "${title}"`, (pnew ? [{ action: "task", op: "project", project, value: "", level: pnew.levels || [], target: "new" }] : []).concat([Object.assign({ action: "task", op: "add", title, state: o.col, level: o.levels, project: project || "", class: o.klass || "", scope, steps: steps0.map((t) => ({ t, d: false })), due: o.due || "", priority: o.priority || "", wait: o.wait || "", target: "new" }, fromReq)]),
       { key: "add:" + id, test: () => (D.tasks || []).some((t) => t.title === title), clear: () => { S.added = S.added.filter((x) => x.id !== id); delete S.pos[id];
         // QA pass: the card EX-44 made takes over from this browser's copy: its steps, the open drawer, and it stays in view
         const t = (D.tasks || []).find((x) => x.title === title); if (!t) return;
-        if (S.steps[id] && !S.steps[t.id]) S.steps[t.id] = S.steps[id]; delete S.steps[id];
+        delete S.steps[id];   // round 18: EX-44's card carries the steps
         FRESH[t.id] = Date.now(); if (U.open === id) U.open = t.id; if (STAT[id]) { STAT[t.id] = STAT[id]; delete STAT[id]; } if (UNDO[id]) { UNDO[t.id] = UNDO[id]; delete UNDO[id]; } } }, id, newUndo);
   }
   S.pos[id] = { col: o.col, order: 999 };
-  const steps = (o.steps || "").split("\n").map((x) => x.trim()).filter(Boolean); if (steps.length) S.steps[id] = steps.map((t) => ({ t, d: false, sent: 1 }));   // they went in the scope
+  const steps = (o.steps || "").split("\n").map((x) => x.trim()).filter(Boolean); if (steps.length) S.steps[id] = steps.map((t) => ({ t, d: false }));   // shown until EX-44's card takes over
   save(); U.form = null; draw(); toast("Card made.");
 }
 
@@ -3437,7 +3568,11 @@ function wire(h) {
         base.splice(base.indexOf(id0) + 1, 0, nid); S.torder[p0] = base; FRESH[nid] = Date.now(); }); return; }
     const dc = t.closest("[data-del-card]"); if (dc) { const id0 = dc.dataset.delCard, c0 = cards().find((x) => x.id === id0); sbDo(`Delete "${c0 ? shownTitle(c0) : id0}"`, () => { S.removed[id0] = 1; }); return; }
     const dp = t.closest("[data-del-proj]"); if (dp) { const p0 = dp.dataset.delProj; sbDo(`Delete "${p0}" (its parts moved up)`, () => { S.pdel = S.pdel || {}; S.pdel[p0] = 1; }); return; }
-    const pm = t.closest("[data-pmenu]"); if (pm) { U.pmenu = U.pmenu === pm.dataset.pmenu ? null : pm.dataset.pmenu; draw(); return; }
+    const pm = t.closest("[data-pmenu]"); if (pm) { U.pmove = null; U.pmenu = U.pmenu === pm.dataset.pmenu ? null : pm.dataset.pmenu; draw(); if (U.pmenu != null && e.detail === 0) { const f = host.querySelector("[data-pfloat] [role=menuitem]"); if (f) f.focus(); } return; }
+    const plc = t.closest("[data-place]"); if (plc) { moveToProject(plc.dataset.place, plc.dataset.pto, null); return; }
+    const pmt = t.closest("[data-pmoveto]"); if (pmt) { const id0 = U.pmove; U.pmove = null; U.pmoveq = ""; moveToProject(id0, pmt.dataset.pmoveto, null); draw(); const l = [...host.querySelectorAll("[data-leaf]")].find((x) => x.dataset.leaf === id0); if (l) { const b = l.querySelector("[data-open]"); if (b) b.focus(); } return; }
+    if (U.pmove && !t.closest("[data-pfloat]")) { U.pmove = null; U.pmoveq = ""; draw(); return; }
+    if (t.closest("[data-pfloat] [role=menuitem]")) U.pmenu = null;
     if (U.pmenu && !t.closest(".ccpmenu")) { U.pmenu = null; }
     const trn = t.closest("[data-trename]"); if (trn) { U.trename = trn.dataset.trename; U.trenameText = null; draw(); const i = host.querySelector("[data-trename-in]"); if (i) { i.focus(); i.select(); } return; }
     const prn = t.closest("[data-prename]"); if (prn) { U.prename = prn.dataset.prename; U.prenameText = U.prename; draw(); const i = host.querySelector("[data-prename-in]"); if (i) { i.focus(); i.select(); } return; }
@@ -3453,11 +3588,12 @@ function wire(h) {
     const mc = t.closest("[data-machine]"); if (mc) { if (LIVEM() && machine(mc.dataset.machine, mc)) return; toast(`"${mc.dataset.machine}" asks a chat or la57 to act, so it runs on the real EX-44 home. Nothing was sent from this copy.`); return; }
     const dd = t.closest("[data-due]"); if (dd) { const box = dd.closest(".ccform"); box.querySelector('[data-f="due"]').value = dd.dataset.due; box.querySelectorAll("[data-due],.ccdate2").forEach((x) => x.classList.toggle("on", x === dd)); return; }
     const dr = t.closest("[data-delrow]"); if (dr) { const row = dr.closest(".ccstepr"), i = [...row.parentNode.children].indexOf(row); if (U.form && U.form.steps) U.form.steps.splice(i, 1); row.remove(); return; }
-    const ds = t.closest("[data-delstep]"); if (ds) { e.preventDefault(); (S.steps[U.open] || []).splice(+ds.dataset.delstep, 1); save(); draw(); return; }
+    const ds = t.closest("[data-delstep]"); if (ds) { e.preventDefault(); const i0 = +ds.dataset.delstep; editSteps(U.open, (l) => l.splice(i0, 1)); return; }
     const a = t.closest("[data-act]");
     if (a) { const k = a.dataset.act;
       if (k === "close") { U.open = null; U.linkOpen = null; draw(); return; }
-      if (k === "flush") { const uw = unsentOf(U.open); if (!uw.steps.length && !uw.draft) return; sendWords(U.open, uw.steps, uw.draft ? [uw.draft] : [], "Words kept on"); return; }
+      if (k === "flush") { const uw = unsentOf(U.open); if (!uw.draft) return; sendWords(U.open, [], [uw.draft], "Words kept on"); return; }
+      if (k === "stepsretry") { delete FAIL["steps:" + U.open]; delete STAT["steps:" + U.open]; saveSteps(U.open); draw(); return; }
       if (k === "unpick") { delete PICKS[U.open]; draw(); return; }
       if (k === "kpclear" || k === "kpall") { const c = cards().find((x) => x.id === U.open); if (!c) return; const p = kpOf(c); if (k === "kpclear") p.ticks = {}; else kpRows(c).forEach((r) => (p.ticks[r.key] = r)); draw(); return; }
       if (k === "kpbuild") { const c = cards().find((x) => x.id === U.open); if (!c) return; const p = kpOf(c);
@@ -3510,8 +3646,7 @@ function wire(h) {
           { key: "link:" + id + ":" + nm, test: () => { const t2 = dTask(id); return !!(t2 && t2.chats.includes(nm)); }, clear: () => {} }, id,
           { reqs: [{ action: "task", op: "unlink", task: id, chat: nm, target: id }] }); draw(); }
         return; }
-      if (k === "step") { const i = host.querySelector("[data-newstep]"); const v2 = i && i.value.trim(); if (!v2) { i && i.focus(); return; } (S.steps[U.open] = S.steps[U.open] || []).push({ t: v2, d: false }); if (S.stepDraft) delete S.stepDraft[U.open]; i.value = ""; i._typed = false; save(); draw(); const n2 = host.querySelector("[data-newstep]"); if (n2) n2.focus();
-        sendWords(U.open, [v2], [], `Step on`); return; }
+      if (k === "step") { const i = host.querySelector("[data-newstep]"); if (i) { S.stepDraft = S.stepDraft || {}; S.stepDraft[U.open] = i.value; } if (!commitStep(U.open)) { i && i.focus(); return; } const n2 = host.querySelector("[data-newstep]"); if (n2) { n2.value = ""; n2.focus(); } return; }
       if (k === "post") { const ta = host.querySelector("[data-comment]"); const v2 = ta && ta.value.trim(); if (!v2) { ta && ta.focus(); return; } (S.comments[U.open] = S.comments[U.open] || []).push({ text: ta.value, at: nowStamp() }); U.draft[U.open] = ""; if (S.drafts) delete S.drafts[U.open]; save(); draw();
         const oid = U.open, txt = ta.value, cc0 = cards().find((x) => x.id === oid);
         if (cc0 && cc0.kind === "task" && ship(`Comment on "${shownTitle(cc0)}"`, [{ action: "task", op: "note", task: oid, text: txt, target: oid }],
@@ -3523,6 +3658,10 @@ function wire(h) {
     const card = t.closest("[data-card]"); if (card && !t.closest("button,input,select,textarea,label")) openCard(card.dataset.card);
   });
   h.addEventListener("keydown", (e) => {
+    // round 18: the Projects view by keyboard. M on a card opens the move list; arrows walk a floating menu; Enter picks
+    if ((e.key === "m" || e.key === "M") && e.target.matches && e.target.matches(".ccleafw [data-open]") && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); U.pmenu = null; U.pmove = e.target.closest("[data-leaf]").dataset.leaf; U.pmoveq = ""; draw(); const i = host.querySelector("[data-pmoveq]"); if (i) i.focus(); return; }
+    if (e.target.closest && e.target.closest("[data-pfloat]") && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); const its = [...host.querySelectorAll("[data-pfloat] [role=menuitem]")]; if (!its.length) return; const k = its.indexOf(document.activeElement); its[(k + (e.key === "ArrowDown" ? 1 : its.length - 1) + (k < 0 && e.key === "ArrowUp" ? 1 : 0)) % its.length].focus(); return; }
+    if (e.key === "Enter" && e.target.matches && e.target.matches("[data-pmoveq]")) { e.preventDefault(); const b = host.querySelector("[data-pmoveto]"); if (b) b.click(); return; }
     if (e.key === "Enter" && e.target.matches && e.target.matches("[data-card]")) openCard(e.target.dataset.card);
     if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && e.target.matches && e.target.matches(".ccsknob")) { e.preventDefault(); const cur = +e.target.getAttribute("aria-valuenow"), n = Math.max(0, Math.min(3, cur + (e.key === "ArrowRight" ? 1 : -1))); if (n !== cur) { U.slideFrom = { id: U.open, pos: cur }; moveCard(U.open, COLS[n][0], null); const k2 = host.querySelector(".ccsknob"); if (k2) k2.focus(); } return; }
     if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && e.target.matches("[data-comment]")) { e.preventDefault(); host.querySelector('[data-act="post"]').click(); }
@@ -3538,9 +3677,10 @@ function wire(h) {
   });
   const typed = (e) => { const t = e.target; if (t.matches && t.matches("input,textarea,select") && !t.matches(BOUND)) t._typed = true; };
   h.addEventListener("focusout", (e) => { if (e.target.matches && e.target.matches("[data-trename-in]") && U.trename === e.target.dataset.trenameIn) renameTask(e.target.dataset.trenameIn, e.target.value); }, true);
+  h.addEventListener("focusout", (e) => { if (e.target.matches && e.target.matches("[data-newstep]") && U.open && e.target.value.trim()) { const cid = U.open; if (commitStep(cid, true)) setTimeout(() => { const a = document.activeElement; if (!(a && a.matches && a.matches("input,textarea,select"))) draw(); }, 300); } }, true);   // saved at once; the list redraws after the click that took the focus
   h.addEventListener("focusout", (e) => { if (e.target.matches && e.target.matches("[data-prename-in]") && U.prename === e.target.dataset.prenameIn) renameProject(e.target.dataset.prenameIn, e.target.value); }, true);
-  h.addEventListener("input", (e) => { typed(e); if (e.target.matches("[data-trename-in]")) { U.trenameText = e.target.value; return; } if (e.target.matches("[data-prename-in]")) { U.prenameText = e.target.value; return; } if (e.target.matches("[data-ptitle]")) { U.ptext = e.target.value; return; } if (e.target.matches("[data-addstep]")) { const m = host.querySelector("[data-addstepmark]"); if (m) m.hidden = !e.target.value.trim(); }
-    if (e.target.matches("[data-newstep]")) { S.stepDraft = S.stepDraft || {}; if (e.target.value.trim()) S.stepDraft[U.open] = e.target.value; else delete S.stepDraft[U.open]; save(); const m = host.querySelector("[data-stepmark]"); if (m) m.hidden = !(e.target.value.trim() && liveTask(U.open)); }
+  h.addEventListener("input", (e) => { typed(e); if (e.target.matches("[data-trename-in]")) { U.trenameText = e.target.value; return; } if (e.target.matches("[data-prename-in]")) { U.prenameText = e.target.value; return; } if (e.target.matches("[data-ptitle]")) { U.ptext = e.target.value; return; } if (e.target.matches("[data-pmoveq]")) { U.pmoveq = e.target.value; const pos = e.target.selectionStart; draw(); const i = host.querySelector("[data-pmoveq]"); if (i) { i.focus(); i.setSelectionRange(pos, pos); } return; } if (e.target.matches("[data-addstep]")) { const m = host.querySelector("[data-addstepmark]"); if (m) m.hidden = !e.target.value.trim(); }
+    if (e.target.matches("[data-newstep]")) { S.stepDraft = S.stepDraft || {}; if (e.target.value.trim()) S.stepDraft[U.open] = e.target.value; else delete S.stepDraft[U.open]; save(); if (liveTask(U.open)) { stepsSoon(U.open); const m = host.querySelector("[data-stepmark]"); if (m) m.innerHTML = stepMark(U.open); } }
     if (e.target.matches("[data-comment]")) { U.draft[U.open] = e.target.value; S.drafts = S.drafts || {}; if (e.target.value.trim()) S.drafts[U.open] = e.target.value; else delete S.drafts[U.open]; save(); markDraft(); return; } if (e.target.matches("[data-kpq]")) { const c = cards().find((x) => x.id === U.open); if (c) { kpOf(c).q = e.target.value; draw(); const i = host.querySelector("[data-kpq]"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } } return; } if (e.target.matches("[data-q]")) { U.q = e.target.value; draw(); return; } if (e.target.matches("[data-linkq]")) { U.linkQ = e.target.value; draw(); } });
   h.addEventListener("change", (e) => {
     const t = e.target; typed(e);
@@ -3558,7 +3698,7 @@ function wire(h) {
     if (t.matches("[data-sortsel]")) { U.sort = t.value; draw(); return; }
     if (t.matches("[data-pick]")) { const o = PICKS[U.open] = PICKS[U.open] || {}; o[t.dataset.pick] = t.checked; draw(); return; }
     if (t.matches("[data-kpf]")) { const c = cards().find((x) => x.id === U.open); if (c) { const tk = kpOf(c).ticks, k = t.dataset.kpf; if (t.checked && KPROW[k]) tk[k] = KPROW[k]; else delete tk[k]; draw(); } return; }
-    if (t.matches("[data-step]")) { const s = (S.steps[U.open] || [])[+t.dataset.step]; if (s) { s.d = t.checked; save(); draw(); } return; }
+    if (t.matches("[data-step]")) { const i0 = +t.dataset.step, on = t.checked; editSteps(U.open, (l) => { if (l[i0]) l[i0].d = on; }); return; }
   });
   h.addEventListener("submit", (e) => {
     const f = e.target.closest("[data-add]"); if (!f) return; e.preventDefault();
@@ -3582,6 +3722,7 @@ function wire(h) {
   let dragId = null;
   h.addEventListener("dragstart", (e) => {
     const lf = e.target.closest && e.target.closest("[data-leaf]");
+    const mv = host.querySelector(".ccmapv"); if (mv && (lf || (e.target.closest && e.target.closest("[data-pdrag],[data-pgrip]")))) mv.classList.add("dragon");   // round 18: every place it can go lights up
     if (lf) { U.dragLeaf = lf.dataset.leaf; lf.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", "t:" + U.dragLeaf); } catch (x) {} return; }
     const pd = e.target.closest && e.target.closest("[data-pdrag]");
     if (pd) { U.dragP = pd.dataset.pdrag; U.dragSub = true; pd.closest(".cclayer").classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", "p:" + U.dragP); } catch (x) {} return; }
@@ -3589,7 +3730,7 @@ function wire(h) {
     const pg = e.target.closest && e.target.closest("[data-pgrip]"); const pb = pg && pg.closest("[data-pbox]");
     if (pb && !c) { U.dragP = pg.dataset.pgrip; pb.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", "p:" + U.dragP); } catch (x) {} return; }
     if (!c) return; dragId = c.dataset.card; c.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", dragId); } catch (x) {} });
-  h.addEventListener("dragend", () => { dragId = null; U.dragP = null; U.dragLeaf = null; U.dragSub = false; host.querySelectorAll(".dragging,.over").forEach((x) => x.classList.remove("dragging", "over")); host.querySelectorAll(".ccmark").forEach((x) => x.remove()); });
+  h.addEventListener("dragend", () => { dragId = null; U.dragP = null; U.dragLeaf = null; U.dragSub = false; host.querySelectorAll(".dragging,.over,.dragon").forEach((x) => x.classList.remove("dragging", "over", "dragon")); host.querySelectorAll(".ccmark").forEach((x) => x.remove()); });
   h.addEventListener("dragover", (e) => {
     if (window.__CCSANDBOX && (U.dragLeaf || U.dragP)) { const z = sbZone(e); host.querySelectorAll(".sb-before,.sb-after,.sb-in").forEach((x) => x.classList.remove("sb-before", "sb-after", "sb-in")); if (z) { e.preventDefault(); z.el.classList.add("sb-" + z.where); } return; }
     if (U.dragLeaf || (U.dragP && U.dragSub)) { const tg = e.target.closest && (e.target.closest("[data-leaf]") || e.target.closest("[data-player]")); if (!tg) return; e.preventDefault();
@@ -3615,7 +3756,7 @@ function wire(h) {
   new ResizeObserver(() => { const ph = h.clientWidth < 760; if (ph !== h._ph) { h._ph = ph; if (h === host) draw(); } }).observe(h);
 }
 // Esc closes the form, then an opened item, from anywhere on the page
-document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (U.qmenu) { U.qmenu = null; draw(); } else if (U.linkOpen) { U.linkOpen = null; draw(); } else if (U.pk && U.pk.open && U.open) { U.pk.open = false; draw(); } else if (U.more) { U.more = false; draw(); } else if (U.pmenu || U.ptitle != null || U.psub != null || U.prename != null) { U.pmenu = null; U.ptitle = null; U.psub = null; U.prename = null; draw(); } else if (U.form) { U.form = null; draw(); } else if (U.nopen) { U.nopen = null; drawNeeds(); } else if (U.open && host && document.contains(host)) { U.open = null; draw(); } });
+document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (U.qmenu) { U.qmenu = null; draw(); } else if (U.linkOpen) { U.linkOpen = null; draw(); } else if (U.pk && U.pk.open && U.open) { U.pk.open = false; draw(); } else if (U.more) { U.more = false; draw(); } else if (U.pmove) { const id0 = U.pmove; U.pmove = null; U.pmoveq = ""; draw(); const l = host && [...host.querySelectorAll("[data-leaf]")].find((x) => x.dataset.leaf === id0); if (l) { const b = l.querySelector("[data-open]"); if (b) b.focus(); } } else if (U.pmenu != null && U.pmenu !== undefined && host && host.querySelector("[data-pfloat]")) { const p0 = U.pmenu; U.pmenu = null; draw(); const b = host && [...host.querySelectorAll("[data-pmenu]")].find((x) => x.dataset.pmenu === p0 && x.offsetParent); if (b) b.focus(); } else if (U.pmenu || U.ptitle != null || U.psub != null || U.prename != null) { U.pmenu = null; U.ptitle = null; U.psub = null; U.prename = null; draw(); } else if (U.form) { U.form = null; draw(); } else if (U.nopen) { U.nopen = null; drawNeeds(); } else if (U.open && host && document.contains(host)) { U.open = null; draw(); } });
 
 // ---------- QA pass: Back and Forward (the brief: "back and forward"; the page had none, so Back left the home) ----------
 // Each tab of the home, each opened card and each Command Centre view is a step in the browser's history, with an
