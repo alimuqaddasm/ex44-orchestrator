@@ -1057,6 +1057,29 @@ a{color:var(--blue)}a:hover{color:var(--ink)}
 .ex .ccsavem{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font:500 11.5px/1 var(--f);color:var(--ink3);text-transform:none;letter-spacing:0}
 .ex .ccsavem.ok{color:var(--ok)}
 
+/* Projects fix (2 Dec): the date tile, small, on the Projects map's cards; high = red edge and a flag; done = a green tick
+   and a faded card; late = red tile; today = amber tile. A message never covers Save: with a form or card open it sits on top. */
+.ex .ccmt{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border-radius:7px;background:var(--g2);line-height:1}
+.ex .ccmt i{font:600 7px/1 var(--m);letter-spacing:.06em;color:var(--ink3);font-style:normal}.ex .ccmt b{font:600 12px/1 var(--m);color:var(--ink)}
+.ex .ccmt.today{background:var(--amber-d)}.ex .ccmt.today b,.ex .ccmt.today i{color:var(--amber)}
+.ex .ccmt.late{background:var(--tag-red-bg)}.ex .ccmt.late b,.ex .ccmt.late i{color:var(--tag-red-fg)}
+.ex .ccmt.ok{background:color-mix(in oklch,var(--ok-d) 70%,var(--g1))}.ex .ccmt.ok b{color:var(--ok)}
+.ex .ccmt.hi{box-shadow:inset 0 0 0 1.5px color-mix(in oklch,var(--tag-red-fg) 55%,transparent)}
+.ex .ccmt em{position:absolute;right:-5px;bottom:-5px;display:grid;place-items:center;width:13px;height:13px;border-radius:50%;border:1.5px solid var(--g0)}
+.ex .ccmt em.ok{background:var(--ok);color:var(--g0)}.ex .ccmt em.hi{background:var(--tag-red-fg);color:var(--g0)}
+.ex .ccleaf.hi{box-shadow:inset 3px 0 0 var(--tag-red-fg)}
+.ex .ccleaf.isdone .cclt{color:var(--ink3)}.ex .ccleaf.isdone{opacity:.78}
+.ex .ccmflag{display:inline-grid;color:var(--tag-red-fg);flex:none}.ex .ccmdone{display:inline-grid;color:var(--ok);flex:none}
+.ex .ccmapv .ccleafw .ccleaf:has(.ccmt){padding-left:5px}
+.ex .ccpmenu .ccmrisk{color:var(--ink2);border-top:1px solid var(--line)}
+.ex .toast.cctop{top:calc(16px + env(safe-area-inset-top,0px));bottom:auto}
+.ccghost{position:fixed;z-index:80;transform:translate(-50%,-100%);pointer-events:none;padding:7px 12px;border-radius:10px;background:var(--ink,#222);color:var(--g0,#fff);font:600 13px/1.2 var(--f,system-ui);box-shadow:0 10px 24px -10px rgba(0,0,0,.5);max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (pointer: coarse){.ex .ccmapv [data-leaf] .ccleaf,.ex .ccmapv .ccsubh{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}}
+.ex button.ccmovebtn{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--g1);cursor:pointer;gap:5px;padding:3px 8px;border-radius:999px;font:inherit;white-space:nowrap;max-width:min(100%,420px);min-width:0;overflow:hidden}
+.ex .ccmovebtn .ccmvp{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ex button.ccmovebtn:hover,.ex button.ccmovebtn[aria-expanded="true"]{border-color:var(--line2);background:var(--g2)}
+.ex .ccmvw{margin-left:4px;padding-left:6px;border-left:1px solid var(--line);color:var(--ink3)}
+
 /* Lesson status panel (25 Nov 2026), top of the mentor view. Home tokens only, plus one teal for "revised / made from" */
 .ex-light .lsp{--lsM:oklch(52% 0.09 190 / .28);--lsT:oklch(52% 0.09 190);--lsTd:oklch(60% 0.09 190 / .13);--lsF:oklch(52% 0.09 190);--lsH:oklch(52% 0.09 190 / .45);--lsE:var(--g3)}
 .ex-dark .lsp{--lsM:oklch(74% 0.09 190 / .3);--lsT:oklch(80% 0.09 190);--lsTd:oklch(80% 0.09 190 / .14);--lsF:oklch(74% 0.09 190);--lsH:oklch(74% 0.09 190 / .4);--lsE:var(--g3)}
@@ -2052,7 +2075,7 @@ window.EX44LS = { html, bind, state: () => S, set: (o) => { Object.assign(S, o);
 (function () {
 "use strict";
 if (window.EX44CC) return;
-let D = ((window.__LIVE && window.__LIVE.cc) || {"tasks":[],"chats":{},"classes":[],"asks":{},"projects":[],"tree":{},"porder":[],"plevel":{},"needs":[],"today":"2026-11-29"});
+let D = ((window.__LIVE && window.__LIVE.cc) || {"tasks":[],"chats":{},"classes":[],"asks":{},"projects":[],"tree":{},"porder":[],"plevel":{},"needs":[],"today":"2026-12-02"});
 // The wiring pass (M3, M4): on the preview home (window.__CCLIVE) the data comes from EX-44's cc.json through live.js, and every
 // change Ali makes is sent to EX-44 through the home's own button road (act: sent at once, then done). What stays in
 // this browser: the project layout, steps ticks, session numbers. The canvas copy keeps working with baked data.
@@ -2070,7 +2093,8 @@ const IC = { info: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01",
   file: "M7 3h7l5 5v13H7zM14 3v5h5", users: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.8c1.8.7 3 2.5 3 5.2",
   plus: "M12 5v14M5 12h14", x: "M6 6l12 12M18 6 6 18", search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.5-3.5", chat: "M4 5h16v11H9l-5 4z",
   dl: "M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14", bolt: "M13 2 3 14h9l-1 8 10-12h-9z", layers: "M12 3 3 8l9 5 9-5zM3 13l9 5 9-5", folder: "M3 6h6l2 2h10v11H3z",
-  copy: "M9 9h11v11H9zM5 15H4V4h11v1", trash: "M5 7h14M10 11v6M14 11v6M6.5 7l1 13h9l1-13M9.5 7V4h5v3", undo: "M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3", merge: "M6 4v6a6 6 0 0 0 6 6h6M15 13l3 3-3 3M6 20v-4",
+  copy: "M9 9h11v11H9zM5 15H4V4h11v1", archive: "M3 5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3H3zM5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4",
+  trash: "M5 7h14M10 11v6M14 11v6M6.5 7l1 13h9l1-13M9.5 7V4h5v3", undo: "M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3", merge: "M6 4v6a6 6 0 0 0 6 6h6M15 13l3 3-3 3M6 20v-4",
   tree: "M6 4v16M6 8h6M6 14h6M6 20h6M14 6h6v4h-6zM14 12h6v4h-6zM14 18h6v4h-6z", home: "M4 11 12 4l8 7v9H4zM10 20v-5h4v5", map: "M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14",
   star: "M12 4l2.4 5 5.6.6-4.2 3.8 1.2 5.6L12 16.3 7 19l1.2-5.6L4 9.6 9.6 9z", pen: "M4 20l4-1 11-11-3-3L5 16zM14 6l3 3",
   flag: "M5 21V4h11l-2 4 2 4H5", grip: "M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01", more: "M5 12h.01M12 12h.01M19 12h.01",
@@ -2205,16 +2229,44 @@ function reconcile() {
 const dTask = (id) => (D.tasks || []).find((t) => t.id === id);
 let U = { draft: Object.assign({}, S.drafts || {}), pri: "all", wait: "all", sort: "board", qmenu: null, linkOpen: null, linkQ: "", showMergedSb: true, nopen: null, form: null, level: "all", project: "", lanes: false, q: "", open: null, view: "board", tab: "overview", phoneCol: "waiting on Ali", toast: "", showMerged: false, dragP: null };
 
+// Projects fix (the brief: "nothing typed is lost"): a half-typed sub-layer name, task title, rename or form is kept in
+// this browser as it is typed and comes back after a reload, in the same box. It goes when the box is closed or saved.
+function typing(kind, v) { S.typing = S.typing || {}; if (v == null) { if (!(kind in S.typing)) return; delete S.typing[kind]; } else S.typing[kind] = v; clearTimeout(typing.h); typing.h = setTimeout(save, 200); }
+{ const TY = S.typing || {};
+  if (TY.psub) { U.psub = TY.psub.p; U.psubText = TY.psub.text; }
+  if (TY.ptitle) { U.ptitle = TY.ptitle.p; U.ptext = TY.ptitle.text; }
+  if (TY.prename) { U.prename = TY.prename.p; U.prenameText = TY.prename.text; }
+  if (TY.form && TY.form.f) { U.form = TY.form.f; U.formFill = TY.form.vals || null; } }
+function typedSync() {
+  const TY = S.typing || {};
+  if (TY.psub && U.psub == null) typing("psub", null);
+  if (TY.ptitle && U.ptitle == null) typing("ptitle", null);
+  if (TY.prename && U.prename == null) typing("prename", null);
+  if (TY.form && !U.form) typing("form", null);
+  if (U.form && U.formFill && host) { const box = host.querySelector(".ccform"); const v = U.formFill; U.formFill = null;
+    if (box) { box.querySelectorAll("[data-f]").forEach((i) => { if (v[i.dataset.f] != null && i.type !== "file") i.value = v[i.dataset.f]; });
+      box.querySelectorAll("[data-fr]").forEach((i) => { if (v[i.dataset.fr] != null) i.checked = i.value === v[i.dataset.fr]; });
+      if (v.levels) box.querySelectorAll("[data-flv]").forEach((i) => { i.checked = v.levels.includes(i.dataset.flv); }); } }
+}
 // ---------- projects: a tree Ali can rearrange ----------
 const rawParentOf = (p) => (p in S.ptree ? S.ptree[p] : (D.tree || {})[p] || "");
 // arranging copy: a deleted layer's children go up to the nearest layer still there (S.pdel)
 const parentOf = (p) => { let x = rawParentOf(p), n = 0; while (x && S.pdel && S.pdel[x] && n++ < 12) x = rawParentOf(x); return x; };
 const liveProj = (p) => { let x = p, n = 0; while (x && S.pdel && S.pdel[x] && n++ < 12) x = rawParentOf(x); return x || ""; };
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// Projects fix (Ali 2 Dec: "it doesn't let me create LMM-01 inside Maarif inside Forward Planning"): a layer's name
+// only has to be new among its own siblings, like a folder. Inside, each layer has a key that is unique on the whole
+// board; it is the name itself unless that name is used elsewhere, then "LMM-01 (Maarif)". The page shows the name (LB).
+const LB = (p) => (p == null || p === "" ? p : (S.plab && S.plab[p] != null ? S.plab[p] : (D.plabel || {})[p]) || p);
+const siblingsOf = (par) => (par ? kids(par) : tops());
+const clashIn = (par, name, except) => siblingsOf(par).find((k) => k !== except && LB(k).trim().toLowerCase() === name.trim().toLowerCase());
+const freshKey = (name, par) => { const all = new Set(allProjects().concat(Object.keys(D.tree || {}), Object.keys(D.plabel || {}))); if (!all.has(name) && !PHIDE[name]) return name;
+  const tail = " (" + (par ? LB(par) : "top").slice(0, 30) + ")", base = name.slice(0, 74 - tail.length) + tail;   // EX-44 takes keys of up to 80 characters
+  let k = base, i = 2; while (all.has(k) || PHIDE[k]) k = base.slice(0, -1) + " " + i++ + ")"; return k; };
 const shortIn = (p, par) => p.replace(new RegExp("\\s*" + reEsc(par) + "$"), "").replace(new RegExp("^" + reEsc(par.split(" ")[0]) + "\\s+"), "") || p;
 const ancestors = (p) => { const out = []; let x = parentOf(p); while (x && !out.includes(x) && out.length < 12) { out.push(x); x = parentOf(x); } return out; };
 // the whole path, any depth (sync round: projects nest without limit): Hub Planning › ZM › Bab 1
-const pathOf = (p) => { const up = ancestors(p).reverse(); if (!up.length) return p; return up.map((x, i) => (i ? shortIn(x, up[i - 1]) : x)).concat([shortIn(p, up[up.length - 1])]).join(" › "); };
+const pathOf = (p) => { const up = ancestors(p).reverse().map(LB); if (!up.length) return LB(p); return up.map((x, i) => (i ? shortIn(x, up[i - 1]) : x)).concat([shortIn(LB(p), up[up.length - 1])]).join(" › "); };
 function allProjects() {
   const set = new Set(D.projects.concat(Object.keys(D.tree || {})).concat(Object.values(D.tree || {})).concat(S.pnew.map((x) => x.name)).concat(Object.values(S.ptree).filter(Boolean)));
   cards().forEach((c) => c.project && set.add(c.project));
@@ -2238,19 +2290,34 @@ function renameLocal(o, n) {
   S.pnew.forEach((x) => { if (x.name === o) x.name = n; }); if (U.project === o) U.project = n;
 }
 function renameProject(o, n) {
-  n = (n || "").trim(); U.prename = null; U.prenameText = null;
-  if (!n || n === o) { draw(); return; }
-  if (allProjects().includes(n)) { toast(`There is already a project called "${n}".`); draw(); return; }
-  const tree = effTree();
-  PREN[o] = n; renameIn(D, o, n); renameLocal(o, n);
-  if (window.__CCSANDBOX) { S.ren = S.ren || {}; Object.keys(S.ren).forEach((k) => { if (S.ren[k] === o) S.ren[k] = n; }); S.ren[o] = n; Object.keys(S.ren).forEach((k) => { if (S.ren[k] === k) delete S.ren[k]; }); }
-  save(); draw();
+  n = (n || "").trim(); U.prename = null; U.prenameText = null; typing("prename", null);
+  const was = LB(o);
+  if (!n || n === was) { draw(); return; }
+  const par = parentOf(o), clash = clashIn(par, n, o);
+  if (clash) { toast(`${par ? `"${LB(par)}"` : "The top"} already has a layer called "${LB(clash)}". Pick another name.`); draw(); return; }
+  // the name is new among its siblings. A name used nowhere else becomes the key too (as before); a name used in another
+  // place stays a label on the same key, so the class group LMM-01 and a planning layer LMM-01 live side by side.
+  if (!allProjects().includes(n) && !PHIDE[n] && n !== o) {
+    const tree = effTree();
+    PREN[o] = n; renameIn(D, o, n); renameLocal(o, n); if (S.plab) delete S.plab[n];
+    if (window.__CCSANDBOX) { S.ren = S.ren || {}; Object.keys(S.ren).forEach((k) => { if (S.ren[k] === o) S.ren[k] = n; }); S.ren[o] = n; Object.keys(S.ren).forEach((k) => { if (S.ren[k] === k) delete S.ren[k]; }); }
+    save(); draw();
+    if (!LIVEM()) { toast("Renamed."); return; }
+    ship(`Rename "${was}" to "${n}"`, [{ action: "task", op: "rename", project: o, value: n, tree, target: "new" }],
+      { key: "ren:" + o, test: () => { const f = feedNames(); return !f.has(o); }, clear: () => { delete PREN[o]; } }, "proj:" + n,
+      { reqs: () => [{ action: "task", op: "rename", project: n, value: o, tree: effTree(), target: "new" }],
+        local: () => { delete PREN[o]; PREN[n] = o; renameIn(D, n, o); renameLocal(n, o); },
+        pend: () => ({ key: "ren:" + n, test: () => !feedNames().has(n), clear: () => { delete PREN[n]; } }) });
+    return;
+  }
+  relabel(o, n, was);
+}
+function relabel(k, n, was) {
+  S.plab = S.plab || {}; S.plab[k] = n; save(); draw();
   if (!LIVEM()) { toast("Renamed."); return; }
-  ship(`Rename "${o}" to "${n}"`, [{ action: "task", op: "rename", project: o, value: n, tree, target: "new" }],
-    { key: "ren:" + o, test: () => { const f = feedNames(); return !f.has(o); }, clear: () => { delete PREN[o]; } }, "proj:" + n,
-    { reqs: () => [{ action: "task", op: "rename", project: n, value: o, tree: effTree(), target: "new" }],
-      local: () => { delete PREN[o]; PREN[n] = o; renameIn(D, n, o); renameLocal(n, o); },
-      pend: () => ({ key: "ren:" + n, test: () => !feedNames().has(n), clear: () => { delete PREN[n]; } }) });
+  const lab = (v) => ({ key: "lab:" + k, test: () => ((D.plabel || {})[k] || k) === v, clear: () => { if (S.plab) delete S.plab[k]; } });
+  ship(`Rename "${was}" to "${n}"`, [{ action: "task", op: "label", project: k, value: n, tree: effTree(), target: "new" }], lab(n), "proj:" + k,
+    { reqs: () => [{ action: "task", op: "label", project: k, value: was, tree: effTree(), target: "new" }], local: () => { S.plab[k] = was; }, pend: () => lab(was) });
 }
 function renameTask(id, v) {
   v = (v || "").trim(); U.trename = null; U.trenameText = null;
@@ -2268,24 +2335,43 @@ function renameTask(id, v) {
 function nestProject(name, parent) {
   if (name === parent || ancestors(parent).includes(name)) { toast("A layer cannot go inside itself or its own sub-layer."); return; }
   const old = parentOf(name); if (old === parent) return;
+  const clash = clashIn(parent, LB(name), name); if (clash) { toast(`"${LB(parent) || "The top"}" already has a layer called "${LB(clash)}". Rename one first.`); return; }
   S.ptree[name] = parent; FRESH["proj:" + name] = Date.now(); save(); draw();
-  if (!LIVEM()) { toast(`"${name}" is inside "${parent}" now.`); return; }
-  ship(`Put "${name}" inside "${parent}"`, [{ action: "task", op: "project", project: name, value: parent, level: plevels(name), target: "new" }],
+  if (!LIVEM()) { toast(`"${LB(name)}" is inside "${LB(parent)}" now.`); return; }
+  ship(`Put "${LB(name)}" inside "${LB(parent)}"`, [{ action: "task", op: "project", project: name, value: parent, level: plevels(name), target: "new" }],
     { key: "nest:" + name, test: () => (D.tree || {})[name] === parent, clear: () => { delete S.ptree[name]; } }, "proj:" + name,
     { reqs: [{ action: "task", op: "project", project: name, value: old || "", level: plevels(name), target: "new" }], local: () => { S.ptree[name] = old || ""; },
       pend: () => ({ key: "nest:" + name, test: () => ((D.tree || {})[name] || "") === (old || ""), clear: () => { delete S.ptree[name]; } }) });
 }
-function makeSub(parent, name) {
-  name = (name || "").trim(); U.psub = null;
-  if (!name) { draw(); return; }
-  if (allProjects().includes(name)) { toast(`There is already a project called "${name}".`); draw(); return; }
+function makeSub(parent, label) {
+  label = (label || "").trim(); U.psub = null; U.psubText = ""; typing("psub", null);
+  if (!label) { draw(); return; }
+  const clash = clashIn(parent, label);
+  if (clash) { toast(`"${LB(parent)}" already has a layer called "${LB(clash)}".`); draw(); return; }
+  const name = freshKey(label, parent);
   if (window.__CCSANDBOX) { if (S.pdel) delete S.pdel[name]; if (S.ren) delete S.ren[name]; S.pnew = S.pnew.filter((x) => x.name !== name); }
+  if (name !== label) { S.plab = S.plab || {}; S.plab[name] = label; }
   S.pnew.push({ name, levels: plevels(parent) }); S.ptree[name] = parent; delete PHIDE[name]; FRESH["proj:" + name] = Date.now(); save(); draw();
-  if (!LIVEM()) { toast(`Sub-layer "${name}" made.`); return; }
-  ship(`New sub-layer "${name}" in "${parent}"`, [{ action: "task", op: "project", project: name, value: parent, level: plevels(parent), target: "new" }],
+  if (!LIVEM()) { toast(`Sub-layer "${label}" made.`); return; }
+  ship(`New sub-layer "${label}" in "${LB(parent)}"`, [Object.assign({ action: "task", op: "project", project: name, value: parent, level: plevels(parent), target: "new" }, name !== label ? { name: label } : {})],
     { key: "proj:" + name, test: () => (D.tree || {})[name] === parent, clear: () => { S.pnew = S.pnew.filter((x) => x.name !== name); delete S.ptree[name]; } }, "proj:" + parent,
     { reqs: [{ action: "task", op: "unproject", project: name, target: "new" }], local: () => { PHIDE[name] = 1; S.pnew = S.pnew.filter((x) => x.name !== name); delete S.ptree[name]; },
       pend: () => ({ key: "unproj:" + name, test: () => !feedNames().has(name), clear: () => { delete PHIDE[name]; } }) });
+}
+// Projects fix (the brief: "delete or shelve"): a layer is taken off, never deleted. Its cards and sub-layers move up
+// to its parent (a top project's cards become single tasks); EX-44 keeps the layer under "shelved" and Undo puts all back.
+function shelveProject(p) {
+  const par = parentOf(p), lab = LB(p);
+  if ((D.classes || []).some((k) => k.code === p) || p === (D.kitproject || "Class Kit")) { toast(`"${lab}" is a class group: it holds the weekly class card, so it stays.`); return; }
+  const subs = kids(p), mine = cards().filter((c) => c.project === p);
+  const clash = subs.find((k) => clashIn(par, LB(k), k)); if (clash) { toast(`"${LB(par) || "The top"}" already has a layer called "${LB(clash)}": rename one first.`); return; }
+  PHIDE[p] = 1; subs.forEach((k) => { S.ptree[k] = par; }); mine.forEach((c) => { S.proj[c.id] = par; }); save(); draw();
+  if (!LIVEM()) { toast(`"${lab}" taken off.`); return; }
+  const back = () => { delete PHIDE[p]; subs.forEach((k) => { delete S.ptree[k]; }); mine.forEach((c) => { delete S.proj[c.id]; }); };
+  ship(`Take "${lab}" off the map`, [{ action: "task", op: "shelveproj", project: p, tree: effTree(), target: "new" }],
+    { key: "shp:" + p, test: () => !feedNames().has(p), clear: back }, "proj:" + (par || "top"),
+    { reqs: [{ action: "task", op: "unshelveproj", project: p, target: "new" }], local: back,
+      pend: () => ({ key: "unshp:" + p, test: () => feedNames().has(p), clear: () => {} }) });
 }
 // arranging copy: where a drag would land. On a task: before (top half) or after it. On a layer tag or a project card:
 // top third before it, bottom third after it, the middle inside it. On a layer's empty space: inside.
@@ -2329,9 +2415,9 @@ function moveToProject(id, p, beforeId) {
   if (c.project === p) { if (tgt && tgt.col === c.col) moveCard(id, c.col, beforeId); else if (tgt) toast("Inside a project, cards keep the order Waits on you, Doing, Planned, Done; drop it next to one in the same group."); return; }
   const old = c.project || "";
   S.proj[id] = p; FRESH[id] = Date.now(); save(); draw();
-  if (!LIVEM()) { toast(`Moved to ${p || "Single tasks"}.`); return; }
+  if (!LIVEM()) { toast(`Moved to ${p ? pathOf(p) : "Single tasks"}.`); return; }
   const rq = [{ action: "task", op: "set", task: id, field: "project", value: p, target: id }].concat(tgt && tgt.col === c.col && dTask(beforeId) ? [{ action: "task", op: "order", task: id, before: beforeId, target: id }] : []);
-  ship(`Move "${shownTitle(c)}" to ${p || "Single tasks"}`, rq, { key: "pof:" + id, test: () => { const t = dTask(id); return t && (t.project || "") === p; }, clear: () => { delete S.proj[id]; } }, id,
+  ship(`Move "${shownTitle(c)}" to ${p ? pathOf(p) : "Single tasks"}`, rq, { key: "pof:" + id, test: () => { const t = dTask(id); return t && (t.project || "") === p; }, clear: () => { delete S.proj[id]; } }, id,
     { reqs: [{ action: "task", op: "set", task: id, field: "project", value: old, target: id }], local: () => { S.proj[id] = old; },
       pend: () => ({ key: "pof:" + id, test: () => { const t = dTask(id); return t && (t.project || "") === old; }, clear: () => { delete S.proj[id]; } }) });
 }
@@ -2342,13 +2428,13 @@ function moveClass(c, p) {
   if (p === old) return;
   if (!p) { toast("A class card always sits in a group: drop it on one."); return; }
   S.proj[c.id] = p; FRESH[c.id] = Date.now(); save(); draw();
-  if (!LIVEM()) { toast(`Moved to ${p}.`); return; }
+  if (!LIVEM()) { toast(`Moved to ${pathOf(p)}.`); return; }
   const rq = (v) => tid ? { action: "task", op: "set", task: tid, field: "project", value: v, target: c.id } : { action: "task", op: "classproj", class: c.c.key || c.id.replace(/^class-/, ""), value: v, task: "", target: c.id };
   const at = (v) => ({ key: "pof:" + c.id, test: () => { const k = (D.classes || []).find((x) => x.id === c.id); return k && (k.project || "") === v; }, clear: () => { delete S.proj[c.id]; } });
-  ship(`Move "${c.c.code}, ${c.c.dname} ${c.c.date}" to ${p}`, [rq(p)], at(p), c.id, { reqs: [rq(old)], local: () => { S.proj[c.id] = old; }, pend: () => at(old) });
+  ship(`Move "${c.c.code}, ${c.c.dname} ${c.c.date}" to ${pathOf(p)}`, [rq(p)], at(p), c.id, { reqs: [rq(old)], local: () => { S.proj[c.id] = old; }, pend: () => at(old) });
 }
-const tops = () => { const all = allProjects().filter((p) => !parentOf(p)); const ord = (S.porder || D.porder || []).filter((p) => all.includes(p)); return ord.concat(all.filter((p) => !ord.includes(p)).sort()); };
-const byOrder = (list, ord) => { const o = ord || []; return list.slice().sort((a, b) => { const i = o.indexOf(a), j = o.indexOf(b); return (i < 0 ? 1e6 : i) - (j < 0 ? 1e6 : j) || String(a).localeCompare(String(b)); }); };
+const tops = () => { const all = allProjects().filter((p) => !parentOf(p)); const ord = (S.porder || D.porder || []).filter((p) => all.includes(p)); return ord.concat(all.filter((p) => !ord.includes(p)).sort((a, b) => String(LB(a)).localeCompare(String(LB(b))))); };
+const byOrder = (list, ord) => { const o = ord || []; return list.slice().sort((a, b) => { const i = o.indexOf(a), j = o.indexOf(b); return (i < 0 ? 1e6 : i) - (j < 0 ? 1e6 : j) || String(LB(a)).localeCompare(String(LB(b))); }); };
 const kids = (p) => byOrder(allProjects().filter((x) => parentOf(x) === p), (S.lorder || {})[p] || (D.lorder || {})[p]);
 const plevels = (p) => ((D.plevel || {})[p] || (S.pnew.find((x) => x.name === p) || {}).levels || []);
 const inProject = (c, p) => !!c.project && (c.project === p || ancestors(c.project).includes(p));
@@ -2510,6 +2596,12 @@ function tileHtml(iso, c) {
   const done = c.col === "done", hi = priOf(c) === "high", late = !done && iso < D.today, today = !done && iso === D.today;
   return `<div class="ccdate${done ? " ok" : ""}${hi ? " hi" : ""}${late ? " late" : ""}${today ? " today" : ""}" title="${done ? "Done" : late ? "Late: it was due " + fd(iso) : "Due " + fd(iso)}${hi ? ", high priority" : ""}"><span>${dn}</span><b class="num">${+m[3]}</b><span>${MON[+m[2] - 1].toUpperCase()}</span>${done ? `<i class="cctilem ok">${ic("check", 11)}</i>` : hi ? `<i class="cctilem hi">${ic("flag", 10)}</i>` : ""}</div>`;
 }
+function miniTile(iso, c) {
+  const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || ""); if (!m) return "";
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])), dn = DNAME[d.getUTCDay()].toUpperCase();
+  const done = c.col === "done", hi = priOf(c) === "high", late = !done && iso < D.today, today = !done && iso === D.today;
+  return `<span class="ccmt${done ? " ok" : ""}${hi ? " hi" : ""}${late ? " late" : ""}${today ? " today" : ""}" aria-label="${done ? "Done" : late ? "Late, was due" : "Due"} ${esc(fd(iso))}"><i>${dn}</i><b class="num">${+m[3]}</b>${done ? `<em class="ok">${ic("check", 9)}</em>` : hi ? `<em class="hi">${ic("flag", 8)}</em>` : ""}</span>`;
+}
 function cardHtml(c, mark) {
   const m = (n) => (mark ? tm(n) : "");
   const filtered = (U.project && c.project === U.project) || U.lanes;
@@ -2579,7 +2671,10 @@ const KDOT = { "waiting on Ali": "you", doing: "chat", planned: "park", done: "d
 function leafHtml(c) {
   const k = c.col === "doing" && nowLine(c) && nowLine(c).k === "you" ? "you" : KDOT[c.col];
   const label = c.kind === "class" ? `${c.c.code}, ${c.c.dname} ${c.c.date}` : shownTitle(c);
-  return `<div class="ccleafw" data-leaf="${esc(c.id)}" draggable="${c.kind === "own" && !window.__CCSANDBOX ? "false" : "true"}"><button type="button" class="ccleaf l-${k}${isMerged(c) ? " merged" : ""}" data-open="${esc(c.id)}" title="${esc(label + " · " + CNAME[c.col] + (nowLine(c) && c.col !== "done" ? ": " + nowLine(c).text : ""))}"><span class="dot" style="background:${DOT[k] || "var(--ink3)"};width:7px;height:7px"></span><span class="cclt">${esc(short(label, 44))}</span></button>${statChip(c.id)}${window.__CCSANDBOX && c.kind !== "class" ? `<button type="button" class="ccx cccp" data-copy-card="${esc(c.id)}" aria-label="Copy ${esc(label)}" title="Make a copy here, then drag it where it should also be">${ic("copy", 12)}</button>` : ""}${window.__CCSANDBOX ? `<button type="button" class="ccx" data-del-card="${esc(c.id)}" aria-label="Delete ${esc(label)} from this arrangement" title="Delete (Undo brings it back)">${ic("x", 12)}</button>` : ""}</div>`;
+  // Projects fix (Ali 1 Dec: the date tile is liked; high and done cards did not get it here): the same tile, small
+  const iso = c.kind === "class" ? c.c.iso || "" : dueOf(c), hi = priOf(c) === "high", done = c.col === "done";
+  const tip = label + " · " + CNAME[c.col] + (hi ? " · high priority" : "") + (iso ? " · " + (done ? "was due " : "due ") + fd(iso) : "") + (nowLine(c) && !done ? ": " + nowLine(c).text : "") + (c.t && c.t.placed ? " · put here by its class or course: " + c.t.placed : "");
+  return `<div class="ccleafw" data-leaf="${esc(c.id)}" draggable="${c.kind === "own" && !window.__CCSANDBOX ? "false" : "true"}"><button type="button" class="ccleaf l-${k}${isMerged(c) ? " merged" : ""}${hi ? " hi" : ""}${done ? " isdone" : ""}" data-open="${esc(c.id)}" title="${esc(tip)}">${miniTile(iso, c) || `<span class="dot" style="background:${DOT[k] || "var(--ink3)"};width:7px;height:7px"></span>`}<span class="cclt">${esc(short(label, 44))}</span>${hi && !iso ? `<i class="ccmflag" aria-label="High priority">${ic("flag", 11)}</i>` : ""}${done && !iso ? `<i class="ccmdone" aria-label="Done">${ic("check", 11)}</i>` : ""}</button>${statChip(c.id)}${window.__CCSANDBOX && c.kind !== "class" ? `<button type="button" class="ccx cccp" data-copy-card="${esc(c.id)}" aria-label="Copy ${esc(label)}" title="Make a copy here, then drag it where it should also be">${ic("copy", 12)}</button>` : ""}${window.__CCSANDBOX ? `<button type="button" class="ccx" data-del-card="${esc(c.id)}" aria-label="Delete ${esc(label)} from this arrangement" title="Delete (Undo brings it back)">${ic("x", 12)}</button>` : ""}</div>`;
 }
 // round 18 (Ali 29 Nov): a card in Single tasks says why it is there, and where it would fit, one click away
 function singleHtml(c) {
@@ -2591,7 +2686,7 @@ function singleHtml(c) {
 // the layer menu and the keyboard move list float over the page, never inside the project box (Ali 29 Nov)
 function floatMenu() {
   if (U.pmenu != null) { const p = U.pmenu;
-    return `<div class="ccpmenu ccfloat" role="menu" data-pfloat aria-label="${esc(p)}"><button type="button" role="menuitem" data-pplus="${esc(p)}">${ic("plus", 13)}A task here</button><button type="button" role="menuitem" data-psub="${esc(p)}">${ic("layers", 13)}A sub-layer</button><button type="button" role="menuitem" data-prename="${esc(p)}">${ic("pen", 13)}Rename it</button><button type="button" role="menuitem" data-pedit="${esc(p)}">${ic("tree", 13)}Move it, or set its level</button>${window.__CCSANDBOX ? `<button type="button" role="menuitem" data-del-proj="${esc(p)}">${ic("trash", 13)}Delete this layer</button>` : ""}</div>`; }
+    return `<div class="ccpmenu ccfloat" role="menu" data-pfloat aria-label="${esc(LB(p))}"><button type="button" role="menuitem" data-pplus="${esc(p)}">${ic("plus", 13)}A task here</button><button type="button" role="menuitem" data-psub="${esc(p)}">${ic("layers", 13)}A sub-layer</button><button type="button" role="menuitem" data-prename="${esc(p)}">${ic("pen", 13)}Rename it</button><button type="button" role="menuitem" data-pedit="${esc(p)}">${ic("tree", 13)}Move it, or set its level</button>${window.__CCSANDBOX ? `<button type="button" role="menuitem" data-del-proj="${esc(p)}">${ic("trash", 13)}Delete this layer</button>` : `<button type="button" role="menuitem" class="ccmrisk" data-pshelve="${esc(p)}" title="Its cards and sub-layers move up a level; kept on EX-44, Undo puts it back">${ic("archive", 13)}Take it off the map</button>`}</div>`; }
   if (U.pmove) { const c = cards().find((x) => x.id === U.pmove); if (!c) return "";
     const all = []; const walk = (p, d) => { if (d > 12) return; all.push(p); kids(p).forEach((k) => walk(k, d + 1)); }; tops().forEach((p) => walk(p, 0));
     const q = (U.pmoveq || "").toLowerCase(), list = all.filter((p) => p !== c.project && (!q || pathOf(p).toLowerCase().includes(q))).slice(0, 12);
@@ -2600,7 +2695,8 @@ function floatMenu() {
 }
 function placeFloat(root) {
   const m = root && root.querySelector("[data-pfloat]"); if (!m) return;
-  const b = U.pmenu != null ? [...root.querySelectorAll("[data-pmenu]")].find((x) => x.dataset.pmenu === U.pmenu && x.offsetParent) : [...root.querySelectorAll("[data-leaf]")].find((x) => x.dataset.leaf === U.pmove);
+  const b = U.pmenu != null ? [...root.querySelectorAll("[data-pmenu]")].find((x) => x.dataset.pmenu === U.pmenu && x.offsetParent)
+    : [...root.querySelectorAll("[data-pmovebtn]")].find((x) => x.dataset.pmovebtn === U.pmove && x.offsetParent) || [...root.querySelectorAll("[data-leaf]")].find((x) => x.dataset.leaf === U.pmove && x.offsetParent);
   if (!b) { m.remove(); return; }
   const r = b.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight, W = window.innerWidth, H = window.innerHeight;
   let top = r.bottom + 6; if (top + h > H - 8) top = Math.max(8, r.top - h - 6);
@@ -2664,9 +2760,9 @@ function projectsHtml(all) {
   const sortedIn = (p, cs) => { const o = (S.torder || {})[p] || (D.torder || {})[p]; if (!o || !o.length) return sorted0(cs); const base = sorted0(cs); return base.slice().sort((a, b) => { const i = o.indexOf(a.id), j = o.indexOf(b.id); return (i < 0 ? 1e6 + base.indexOf(a) : i) - (j < 0 ? 1e6 + base.indexOf(b) : j); }); };
   const sorted = sorted0;
   const nameBtn = (p, cls) => U.prename === p
-    ? `<input class="ccren" data-prename-in="${esc(p)}" value="${esc(U.prenameText != null ? U.prenameText : p)}" aria-label="New name for ${esc(p)}">`
-    : `<button type="button" class="ccpname ${cls}" data-prename="${esc(p)}" title="Click to rename">${esc(cls === "ccpjt" ? p : shortIn(p, parentOf(p) || ""))}</button>`;
-  const subAdd = (p) => U.psub === p ? `<label class="ccleaf typing"><span class="dot" style="background:var(--ink3);width:7px;height:7px"></span><input data-psub-in="${esc(p)}" placeholder="Name of the new sub-layer" aria-label="New sub-layer in ${esc(p)}"><span class="cckbd">Enter: make it</span></label>` : "";
+    ? `<input class="ccren" data-prename-in="${esc(p)}" value="${esc(U.prenameText != null ? U.prenameText : LB(p))}" aria-label="New name for ${esc(LB(p))}">`
+    : `<button type="button" class="ccpname ${cls}" data-prename="${esc(p)}" title="Click to rename">${esc(cls === "ccpjt" ? LB(p) : shortIn(LB(p), LB(parentOf(p) || "") || ""))}</button>`;
+  const subAdd = (p) => U.psub === p ? `<label class="ccleaf typing"><span class="dot" style="background:var(--ink3);width:7px;height:7px"></span><input data-psub-in="${esc(p)}" value="${esc(U.psubText || "")}" placeholder="Name of the new sub-layer" aria-label="New sub-layer in ${esc(LB(p))}"><span class="cckbd">Enter: make it</span></label>` : "";
   const layer = (p, depth) => {
     const own = shown.filter((c) => c.project === p), subs = kids(p), every = shown.filter((c) => inProject(c, p));
     if (!every.length && (U.q || U.level !== "all") && !subs.length) return "";
@@ -2701,7 +2797,7 @@ function projectsHtml(all) {
   const singles = shown.filter((c) => !c.project);
   return `<section class="panel ccmapv"><div class="ccmaph"><b>Projects</b><span class="lab">Drag any card onto a group, or before another card. Click a name to rename it. Keys: Tab to a card, M moves it.</span>${window.__CCSANDBOX ? `<span class="ccsbline" data-sbline>${esc(sbLine())}</span><button type="button" class="btn ghost sm" data-act="sbreset">Start again from EX-44's list</button>` : ""}</div>
     ${tops().map(box).join("")}
-    ${singles.length || U.ptitle === "" ? `<section class="ccpj" data-pbox=""><div class="ccroot" data-player=""><div class="ccrow"><span class="ccgrip" style="visibility:hidden">${ic("grip", 14)}</span><span class="ccpjt">Single tasks</span></div><div class="ccrow ccpcounts"><span class="ccpc"><b class="num">${singles.length}</b> ${singles.length === 1 ? "card" : "cards"} with no project</span></div><div class="ccrow ccrootacts"><button class="btn ghost sm" type="button" data-pplus="">${ic("plus", 12)}Task</button></div><button class="ccrplus" type="button" data-pplus="" aria-label="Add a single task" title="Add a single task">${ic("plus", 13)}</button></div><div class="ccbranches"><div class="ccleaves top ccsingles" data-player="">${sortedIn("", singles).map(singleHtml).join("")}${addLeaf("")}</div></div></section>` : ""}${floatMenu()}</section>`;
+    ${singles.length || U.ptitle === "" ? `<section class="ccpj" data-pbox=""><div class="ccroot" data-player=""><div class="ccrow"><span class="ccgrip" style="visibility:hidden">${ic("grip", 14)}</span><span class="ccpjt">Single tasks</span></div><div class="ccrow ccpcounts"><span class="ccpc"><b class="num">${singles.length}</b> ${singles.length === 1 ? "card" : "cards"} with no project</span></div><div class="ccrow ccrootacts"><button class="btn ghost sm" type="button" data-pplus="">${ic("plus", 12)}Task</button></div><button class="ccrplus" type="button" data-pplus="" aria-label="Add a single task" title="Add a single task">${ic("plus", 13)}</button></div><div class="ccbranches"><div class="ccleaves top ccsingles" data-player="">${sortedIn("", singles).map(singleHtml).join("")}${addLeaf("")}</div></div></section>` : ""}</section>`;
 }
 
 // ---------- the week: a progress slider over the days (round 8 option A, Ali's pick 24 Nov) ----------
@@ -2875,7 +2971,8 @@ function drawerHtml(c, marks) {
   // 27 Nov notes: a visible Edit beside Close, and the two one-tap marks (priority, who it waits on) under the slider
   const seg = (attr, list, cur) => `<div class="ccsegs" role="group">${list.map(([k, n]) => `<button type="button" class="ccseg${cur === k ? " on" : ""}${attr === "data-dpri" && k === "high" ? " hi" : ""}" ${attr}="${esc(k)}" aria-pressed="${cur === k}">${esc(n)}</button>`).join("")}</div>`;
   const quick = canSet ? `<div class="ccquick"><div class="ccqf"><span class="lab">${ic("flag", 12)}Priority</span>${seg("data-dpri", PRI, priOf(c))}</div><div class="ccqf"><span class="lab">${ic("users", 12)}Waits on${c.col === "waiting on Ali" ? "" : " (when in Waits on you)"}</span>${seg("data-dwait", WAITS.map((x) => [x[0], x[1]]), waitOf(c))}</div></div>` : "";
-  const head = `<div class="ccrow ccdcrumb">${c.project ? projq(c.project) : `<span class="ccproj">${ic("star", 11)}Single task</span>`}<span style="flex:1"></span><button class="btn ghost sm ccedit" type="button" data-act="${c.kind === "class" ? "editclass" : "edit"}" title="Edit title, due, priority, scope">${ic("pen", 13)}Edit</button><button class="ccicon" type="button" data-act="close" aria-label="Close (Esc)" title="Close (Esc)">${ic("x", 16)}</button></div>
+  // Projects fix: the place on the opened card is a button: Move to, with the same find-as-you-type list as M on the map
+  const head = `<div class="ccrow ccdcrumb">${c.kind === "own" ? (c.project ? projq(c.project) : `<span class="ccproj">${ic("star", 11)}Single task</span>`) : `<button type="button" class="ccproj ccmovebtn" data-pmovebtn="${esc(c.id)}" aria-haspopup="menu" aria-expanded="${U.pmove === c.id}" title="Move it to another group">${ic(c.project ? "layers" : "star", 11)}<span class="ccmvp">${esc(c.project ? pathOf(c.project) : "Single task")}</span><span class="ccmvw">Move to</span>${ic("chev", 11)}</button>`}<span style="flex:1"></span><button class="btn ghost sm ccedit" type="button" data-act="${c.kind === "class" ? "editclass" : "edit"}" title="Edit title, due, priority, scope">${ic("pen", 13)}Edit</button><button class="ccicon" type="button" data-act="close" aria-label="Close (Esc)" title="Close (Esc)">${ic("x", 16)}</button></div>
     ${c.kind !== "class" && U.trename === c.id ? `<input class="ccdt ccren cctren" data-trename-in="${esc(c.id)}" value="${esc(U.trenameText != null ? U.trenameText : shownTitle(c))}" aria-label="New title">`
       : c.kind !== "class" ? `<h2 class="id ccdt"><button type="button" class="cctbtn" data-trename="${esc(c.id)}" title="Click to rename">${esc(shownTitle(c))}${ic("pen", 14)}</button></h2>` : `<h2 class="id ccdt">${esc(c.c.code + " Class Kit")}</h2>`}
     ${tags.length || priOf(c) || waitOf(c) ? `<div class="ccrow">${priTag(c)}${c.col === "waiting on Ali" ? waitTag(c, false) : ""}${tags.join("")}${tm(4)}${tm(5)}</div>` : ""}
@@ -3056,10 +3153,11 @@ function draw() {
     ${weekHtml(all, phone)}
     ${toolbarHtml(all, marks)}
     <div class="ccmain">${main}</div>
-    ${openC ? drawerHtml(openC, marks) : ""}${U.form ? formOut(U.form) : ""}${U.qmenu ? qmenuHtml() : ""}
-    ${U.toast ? `<div class="toast" role="status"><span>${esc(U.toast)}</span>${U.toastUndo && UNDO[U.toastUndo] ? `<button type="button" class="btn ghost ccundo" data-undo="${esc(U.toastUndo)}">${ic("undo")}Undo</button>` : ""}</div>` : ""}</div>`, true);
+    ${openC ? drawerHtml(openC, marks) : ""}${U.form ? formOut(U.form) : ""}${U.qmenu ? qmenuHtml() : ""}${floatMenu()}
+    ${U.toast ? `<div class="toast${U.form || U.open || U.qmenu ? " cctop" : ""}" role="status"><span>${esc(U.toast)}</span>${U.toastUndo && UNDO[U.toastUndo] ? `<button type="button" class="btn ghost ccundo" data-undo="${esc(U.toastUndo)}">${ic("undo")}Undo</button>` : ""}</div>` : ""}</div>`, true);
   glide(host); U.slideFrom = null;
-  if (U.view === "projects") { placeFloat(host); fitMap(host); wireLines(host); setTimeout(() => { fitMap(host); wireLines(host); }, 250); if (document.fonts && !wireLines.f) { wireLines.f = 1; document.fonts.ready.then(() => { fitMap(host); wireLines(host); }); } }
+  typedSync(); placeFloat(host);
+  if (U.view === "projects") { fitMap(host); wireLines(host); setTimeout(() => { fitMap(host); wireLines(host); }, 250); if (document.fonts && !wireLines.f) { wireLines.f = 1; document.fonts.ready.then(() => { fitMap(host); wireLines(host); }); } }
   if (host.querySelector(".cctl2")) U.weekFrom = Math.round((all.filter((c) => !isMerged(c) && c.col === "done").length) * 100 / (all.filter((c) => !isMerged(c)).length || 1));
   if (keepC) { const c2 = host.querySelector("[data-comment]"); if (c2 && document.activeElement !== c2) { c2.focus(); c2.setSelectionRange(c2.value.length, c2.value.length); } }
   nav();
@@ -3434,22 +3532,29 @@ function moveCard(id, col, beforeId, why) {
 function saveForm() {
   const f = U.form, o = readForm();
   if (f.mode === "project") {
-    const name = f.isNew ? (o.name || "").trim() : f.name;
+    const label = f.isNew ? (o.name || "").trim() : LB(f.name), par = o.parent || "";
+    if (!label) { toast("Give the project a name."); return; }
+    const clash = clashIn(par, label, f.isNew ? null : f.name);
+    if (clash) { toast(`${par ? `"${LB(par)}"` : "The top"} already has a layer called "${LB(clash)}".`); return; }
+    if (!f.isNew && (f.name === par || ancestors(par).includes(f.name))) { toast("A layer cannot go inside itself or its own sub-layer."); return; }
+    const name = f.isNew ? freshKey(label, par) : f.name;   // a new project never takes over one with the same name elsewhere
     if (window.__CCSANDBOX && name) { if (S.pdel) delete S.pdel[name]; if (S.ren) delete S.ren[name]; S.pnew = S.pnew.filter((x, i, a) => a.findIndex((y) => y.name === x.name) === i); }
-    if (!name) { toast("Give the project a name."); return; }
+    if (f.isNew && name !== label) { S.plab = S.plab || {}; S.plab[name] = label; }
     const p = S.pnew.find((x) => x.name === name);
     if (p) p.levels = o.levels; else if (f.isNew || o.levels.length) S.pnew.push({ name, levels: o.levels });
-    S.ptree[name] = o.parent || "";
+    S.ptree[name] = par;
     // QA pass (25 Nov): a project is kept on EX-44 too, so it shows on every device (it lived in this browser only)
     const oldPar = (D.tree || {})[name] || "", oldLv = ((D.plevel || {})[name] || []).slice();
-    if (LIVEM()) ship(`${f.isNew ? "New project" : "Save project"} "${name}"`, [{ action: "task", op: "project", project: name, value: o.parent || "", level: o.levels, target: "new" }],
-      { key: "proj:" + name, test: () => (D.projects || []).includes(name) && ((D.tree || {})[name] || "") === (o.parent || ""), clear: () => {} }, "proj:" + name,
+    if (LIVEM()) ship(`${f.isNew ? "New project" : "Save project"} "${label}"`, [Object.assign({ action: "task", op: "project", project: name, value: par, level: o.levels, target: "new" }, f.isNew && name !== label ? { name: label } : {})],
+      { key: "proj:" + name, test: () => (D.projects || []).includes(name) && ((D.tree || {})[name] || "") === par, clear: () => {} }, "proj:" + name,
       { reqs: f.isNew ? [{ action: "task", op: "unproject", project: name, target: "new" }] : [{ action: "task", op: "project", project: name, value: oldPar, level: oldLv, target: "new" }],
         local: () => { if (f.isNew) { S.pnew = S.pnew.filter((x) => x.name !== name); delete S.ptree[name]; } else S.ptree[name] = oldPar; } });
-    save(); U.form = null; draw(); toast(f.isNew ? `Project "${name}" made.` : "Saved."); return;
+    typing("form", null); save(); U.form = null; draw(); toast(f.isNew ? `Project "${label}" made.` : "Saved."); return;
   }
   let project = o.project;
-  if (project === "__new") { project = (o.newproj || "").trim(); if (!project) { toast("Type the new project's name."); return; } if (!allProjects().includes(project)) S.pnew.push({ name: project, levels: o.levels }); }
+  if (project === "__new") { const lab = (o.newproj || "").trim(); if (!lab) { toast("Type the new project's name."); return; }
+    const top = clashIn("", lab); project = top || freshKey(lab, "");   // a top project of that name is used; else a new one beside any of that name elsewhere
+    if (!top) { S.pnew.push({ name: project, levels: o.levels }); if (project !== lab) { S.plab = S.plab || {}; S.plab[project] = lab; } } }
   if (!(o.title || "").trim() && !f.id && o.fromchat) { try { o.title = JSON.parse(o.fromchat)[2]; } catch (e) {} }
   if (!(o.title || "").trim()) { toast("A card needs a title."); return; }
   if (f.id) {
@@ -3503,7 +3608,7 @@ function saveForm() {
     const newUndo = { reqs: (reason) => { const m = /added (\S+)/.exec(reason || ""), t = m ? { id: m[1] } : (D.tasks || []).find((x) => x.title === title);
         return (t ? [{ action: "task", op: "shelve", task: t.id, target: t.id }] : []).concat(pnew ? [{ action: "task", op: "unproject", project, target: "new" }] : []); },
       local: (reason) => { const m = /added (\S+)/.exec(reason || ""); if (m) S.removed[m[1]] = 1; } };
-    ship(`New task "${title}"`, (pnew ? [{ action: "task", op: "project", project, value: "", level: pnew.levels || [], target: "new" }] : []).concat([Object.assign({ action: "task", op: "add", title, state: o.col, level: o.levels, project: project || "", class: o.klass || "", scope, steps: steps0.map((t) => ({ t, d: false })), due: o.due || "", priority: o.priority || "", wait: o.wait || "", target: "new" }, fromReq)]),
+    ship(`New task "${title}"`, (pnew ? [Object.assign({ action: "task", op: "project", project, value: "", level: pnew.levels || [], target: "new" }, S.plab && S.plab[project] ? { name: S.plab[project] } : {})] : []).concat([Object.assign({ action: "task", op: "add", title, state: o.col, level: o.levels, project: project || "", class: o.klass || "", scope, steps: steps0.map((t) => ({ t, d: false })), due: o.due || "", priority: o.priority || "", wait: o.wait || "", target: "new" }, fromReq)]),
       { key: "add:" + id, test: () => (D.tasks || []).some((t) => t.title === title), clear: () => { S.added = S.added.filter((x) => x.id !== id); delete S.pos[id];
         // QA pass: the card EX-44 made takes over from this browser's copy: its steps, the open drawer, and it stays in view
         const t = (D.tasks || []).find((x) => x.title === title); if (!t) return;
@@ -3515,6 +3620,63 @@ function saveForm() {
   save(); U.form = null; draw(); toast("Card made.");
 }
 
+// the Projects map's drop rules, shared by the mouse (drop) and the finger (touchend). True when it was a map drop.
+function mapDrop(e) {
+  if (window.__CCSANDBOX && (U.dragLeaf || U.dragP)) { const z = sbZone(e); host.querySelectorAll(".sb-before,.sb-after,.sb-in").forEach((x) => x.classList.remove("sb-before", "sb-after", "sb-in")); const leaf = U.dragLeaf, proj = U.dragP; U.dragLeaf = null; U.dragP = null; U.dragSub = false; if (z) { e.preventDefault(); sbDrop(leaf, proj, z); } return true; }
+  if (U.dragLeaf) { e.preventDefault(); const id0 = U.dragLeaf; U.dragLeaf = null; const lt = e.target.closest && e.target.closest("[data-leaf]");
+    if (lt && lt.dataset.leaf !== id0) { const tc = cards().find((x) => x.id === lt.dataset.leaf); moveToProject(id0, tc ? tc.project || "" : "", lt.dataset.leaf); return true; }
+    const pl = e.target.closest && e.target.closest("[data-player]"); if (pl) moveToProject(id0, pl.dataset.player, null); return true; }
+  if (U.dragP && (U.dragSub || (e.target.closest && e.target.closest(".ccsubh,.cclayer")))) { const pl = e.target.closest && e.target.closest("[data-player]"); const p0 = U.dragP; U.dragP = null; U.dragSub = false;
+    if (pl && pl.dataset.player !== p0 && (pl.dataset.player || parentOf(p0))) { e.preventDefault(); nestProject(p0, pl.dataset.player); } return true; }   // onto Single tasks: it becomes a top project
+  if (U.dragP) { const pb = e.target.closest && e.target.closest("[data-pbox]"); const p0 = U.dragP; U.dragP = null;
+    if (pb && pb.dataset.pbox && pb.dataset.pbox !== p0) { e.preventDefault(); const ord = tops().filter((p) => p !== p0); ord.splice(ord.indexOf(pb.dataset.pbox), 0, p0); setPorder(ord); } return true; }
+  return false;
+}
+// Projects fix: the order of the top projects is kept on EX-44 too (it lived in one browser only)
+function setPorder(ord) {
+  const old = tops(); S.porder = ord; save(); draw();
+  if (!LIVEM()) return;
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  ship("Put the projects in a new order", [{ action: "task", op: "porder", value: ord, target: "new" }],
+    { key: "porder", test: () => same((D.porder || []).filter((p) => ord.includes(p)), ord.filter((p) => (D.porder || []).includes(p))), clear: () => { S.porder = null; } }, "proj:top",
+    { reqs: [{ action: "task", op: "porder", value: old, target: "new" }], local: () => { S.porder = old; } });
+}
+// Projects fix (Ali 1 Dec: drag on the phone): a finger drags too; the browser never starts a drag from touch. Hold a
+// card or a layer's tag for a moment (it lifts), then move: the place under the finger lights up; lift to drop it there.
+// A quick swipe still scrolls. Near the top or bottom edge the page scrolls by itself.
+function touchDrag(h) {
+  let TD = null;
+  const clear = () => { if (!TD) return; clearTimeout(TD.t); cancelAnimationFrame(TD.raf); if (TD.ghost) TD.ghost.remove(); host.querySelectorAll(".dragging,.over,.dragon").forEach((x) => x.classList.remove("dragging", "over", "dragon")); TD = null; };
+  h.addEventListener("touchstart", (e) => {
+    if (U.view !== "projects" || e.touches.length !== 1) return clear();
+    const el = e.target.closest && (e.target.closest("[data-leaf]") || e.target.closest("[data-pdrag]") || e.target.closest("[data-pgrip]"));
+    if (!el || e.target.closest("input,textarea,[data-pmenu],[data-pfold],[data-place],.ccx")) return;
+    if (el.matches("[data-leaf]") && el.getAttribute("draggable") === "false") return;
+    const t0 = e.touches[0];
+    TD = { el, x: t0.clientX, y: t0.clientY, on: false, t: setTimeout(() => { if (!TD) return;
+      TD.on = true; if (navigator.vibrate) try { navigator.vibrate(12); } catch (x) {}
+      if (el.dataset.leaf) U.dragLeaf = el.dataset.leaf; else if (el.dataset.pdrag) { U.dragP = el.dataset.pdrag; U.dragSub = true; } else { U.dragP = el.dataset.pgrip; U.dragSub = false; }
+      (el.closest(".ccleafw,.cclayer,[data-pbox]") || el).classList.add("dragging"); const mv = host.querySelector(".ccmapv"); if (mv) mv.classList.add("dragon");
+      const g = document.createElement("div"); g.className = "ccghost"; g.textContent = (el.querySelector(".cclt,.ccpname") || el).textContent.trim().slice(0, 40); document.body.appendChild(g); TD.ghost = g; place(TD.x, TD.y);
+      const edge = () => { if (!TD || !TD.on) return; const H = window.innerHeight; if (TD.y < 70) scrollBy(0, -10); else if (TD.y > H - 70) scrollBy(0, 10); TD.raf = requestAnimationFrame(edge); }; TD.raf = requestAnimationFrame(edge); }, 360) };
+  }, { passive: true });
+  const place = (x, y) => { if (!TD || !TD.ghost) return; TD.ghost.style.left = x + "px"; TD.ghost.style.top = (y - 34) + "px";
+    TD.ghost.style.display = "none"; const u = document.elementFromPoint(x, y); TD.ghost.style.display = ""; TD.under = u;
+    const tg = u && u.closest && (U.dragLeaf || U.dragSub ? (u.closest("[data-leaf]") || u.closest("[data-player]")) : (u.closest(".ccsubh,.cclayer") ? u.closest("[data-player]") : u.closest("[data-pbox]")));
+    host.querySelectorAll(".over").forEach((x2) => x2 !== tg && x2.classList.remove("over")); if (tg && h.contains(tg)) tg.classList.add("over"); };
+  h.addEventListener("touchmove", (e) => {
+    if (!TD) return; const t = e.touches[0];
+    if (!TD.on) { if (Math.abs(t.clientX - TD.x) + Math.abs(t.clientY - TD.y) > 10) clear(); return; }   // moved before the hold: a scroll
+    e.preventDefault(); TD.x = t.clientX; TD.y = t.clientY; place(TD.x, TD.y);
+  }, { passive: false });
+  h.addEventListener("touchend", (e) => {
+    if (!TD) return; if (!TD.on) return clear();
+    e.preventDefault(); TD.on = false; cancelAnimationFrame(TD.raf); place(TD.x, TD.y); const u = TD.under; clear();   // what is under the finger now, after any edge scroll
+    if (u && h.contains(u)) mapDrop({ target: u, clientX: 0, clientY: 0, preventDefault() {} }); else { U.dragLeaf = null; U.dragP = null; U.dragSub = false; }
+  }, { passive: false });
+  h.addEventListener("touchcancel", () => { clear(); U.dragLeaf = null; U.dragP = null; U.dragSub = false; });
+  h.addEventListener("contextmenu", (e) => { if (TD) e.preventDefault(); });
+}
 function wire(h) {
   // QA pass: the full brief stays as Ali left it (it folded shut by itself on each data beat)
   h.addEventListener("toggle", (e) => { if (e.target.matches && e.target.matches(".ccbrief")) U.briefOpen = e.target.open ? U.open : null; }, true);
@@ -3572,6 +3734,7 @@ function wire(h) {
     const plc = t.closest("[data-place]"); if (plc) { moveToProject(plc.dataset.place, plc.dataset.pto, null); return; }
     const pmt = t.closest("[data-pmoveto]"); if (pmt) { const id0 = U.pmove; U.pmove = null; U.pmoveq = ""; moveToProject(id0, pmt.dataset.pmoveto, null); draw(); const l = [...host.querySelectorAll("[data-leaf]")].find((x) => x.dataset.leaf === id0); if (l) { const b = l.querySelector("[data-open]"); if (b) b.focus(); } return; }
     if (U.pmove && !t.closest("[data-pfloat]")) { U.pmove = null; U.pmoveq = ""; draw(); return; }
+    const pmb = t.closest("[data-pmovebtn]"); if (pmb) { U.pmenu = null; U.pmove = pmb.dataset.pmovebtn; U.pmoveq = ""; draw(); const i = host.querySelector("[data-pmoveq]"); if (i) i.focus(); return; }
     if (t.closest("[data-pfloat] [role=menuitem]")) U.pmenu = null;
     if (U.pmenu && !t.closest(".ccpmenu")) { U.pmenu = null; }
     const trn = t.closest("[data-trename]"); if (trn) { U.trename = trn.dataset.trename; U.trenameText = null; draw(); const i = host.querySelector("[data-trename-in]"); if (i) { i.focus(); i.select(); } return; }
@@ -3581,6 +3744,7 @@ function wire(h) {
     const pp = t.closest("[data-pplus]"); if (pp) { U.pmenu = null; U.ptitle = pp.dataset.pplus; U.ptext = ""; draw(); const i = host.querySelector("[data-ptitle]"); if (i) i.focus(); return; }
     const pa = t.closest("[data-padd]"); if (pa) { U.form = { mode: "task", project: pa.dataset.padd, col: "planned" }; draw(); return; }
     const pe = t.closest("[data-pedit]"); if (pe) { U.pmenu = null; U.form = { mode: "project", name: pe.dataset.pedit }; draw(); return; }
+    const psh = t.closest("[data-pshelve]"); if (psh) { U.pmenu = null; shelveProject(psh.dataset.pshelve); return; }
     const cp = t.closest("[data-copy]"); if (cp) { try { navigator.clipboard.writeText(cp.dataset.copy); toast("Folder copied: paste it into File Explorer on la57."); } catch (x) { toast(cp.dataset.copy); } return; }
     const pkm = t.closest("[data-pkm]"); if (pkm) { pkNow().model = pkm.dataset.pkm; draw(); return; }
     const pke = t.closest("[data-pke]"); if (pke) { pkNow().effort = pke.dataset.pke; draw(); return; }
@@ -3679,7 +3843,9 @@ function wire(h) {
   h.addEventListener("focusout", (e) => { if (e.target.matches && e.target.matches("[data-trename-in]") && U.trename === e.target.dataset.trenameIn) renameTask(e.target.dataset.trenameIn, e.target.value); }, true);
   h.addEventListener("focusout", (e) => { if (e.target.matches && e.target.matches("[data-newstep]") && U.open && e.target.value.trim()) { const cid = U.open; if (commitStep(cid, true)) setTimeout(() => { const a = document.activeElement; if (!(a && a.matches && a.matches("input,textarea,select"))) draw(); }, 300); } }, true);   // saved at once; the list redraws after the click that took the focus
   h.addEventListener("focusout", (e) => { if (e.target.matches && e.target.matches("[data-prename-in]") && U.prename === e.target.dataset.prenameIn) renameProject(e.target.dataset.prenameIn, e.target.value); }, true);
-  h.addEventListener("input", (e) => { typed(e); if (e.target.matches("[data-trename-in]")) { U.trenameText = e.target.value; return; } if (e.target.matches("[data-prename-in]")) { U.prenameText = e.target.value; return; } if (e.target.matches("[data-ptitle]")) { U.ptext = e.target.value; return; } if (e.target.matches("[data-pmoveq]")) { U.pmoveq = e.target.value; const pos = e.target.selectionStart; draw(); const i = host.querySelector("[data-pmoveq]"); if (i) { i.focus(); i.setSelectionRange(pos, pos); } return; } if (e.target.matches("[data-addstep]")) { const m = host.querySelector("[data-addstepmark]"); if (m) m.hidden = !e.target.value.trim(); }
+  h.addEventListener("input", (e) => { typed(e); if (e.target.matches("[data-trename-in]")) { U.trenameText = e.target.value; return; } if (e.target.matches("[data-prename-in]")) { U.prenameText = e.target.value; typing("prename", { p: e.target.dataset.prenameIn, text: e.target.value }); return; } if (e.target.matches("[data-ptitle]")) { U.ptext = e.target.value; typing("ptitle", { p: e.target.dataset.ptitle, text: e.target.value }); return; }
+    if (e.target.matches("[data-psub-in]")) { U.psubText = e.target.value; typing("psub", { p: e.target.dataset.psubIn, text: e.target.value }); return; }
+    if (U.form && e.target.closest && e.target.closest(".ccform")) { try { typing("form", { f: U.form, vals: readForm() }); } catch (x) {} } if (e.target.matches("[data-pmoveq]")) { U.pmoveq = e.target.value; const pos = e.target.selectionStart; draw(); const i = host.querySelector("[data-pmoveq]"); if (i) { i.focus(); i.setSelectionRange(pos, pos); } return; } if (e.target.matches("[data-addstep]")) { const m = host.querySelector("[data-addstepmark]"); if (m) m.hidden = !e.target.value.trim(); }
     if (e.target.matches("[data-newstep]")) { S.stepDraft = S.stepDraft || {}; if (e.target.value.trim()) S.stepDraft[U.open] = e.target.value; else delete S.stepDraft[U.open]; save(); if (liveTask(U.open)) { stepsSoon(U.open); const m = host.querySelector("[data-stepmark]"); if (m) m.innerHTML = stepMark(U.open); } }
     if (e.target.matches("[data-comment]")) { U.draft[U.open] = e.target.value; S.drafts = S.drafts || {}; if (e.target.value.trim()) S.drafts[U.open] = e.target.value; else delete S.drafts[U.open]; save(); markDraft(); return; } if (e.target.matches("[data-kpq]")) { const c = cards().find((x) => x.id === U.open); if (c) { kpOf(c).q = e.target.value; draw(); const i = host.querySelector("[data-kpq]"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } } return; } if (e.target.matches("[data-q]")) { U.q = e.target.value; draw(); return; } if (e.target.matches("[data-linkq]")) { U.linkQ = e.target.value; draw(); } });
   h.addEventListener("change", (e) => {
@@ -3732,6 +3898,8 @@ function wire(h) {
     if (!c) return; dragId = c.dataset.card; c.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", dragId); } catch (x) {} });
   h.addEventListener("dragend", () => { dragId = null; U.dragP = null; U.dragLeaf = null; U.dragSub = false; host.querySelectorAll(".dragging,.over,.dragon").forEach((x) => x.classList.remove("dragging", "over", "dragon")); host.querySelectorAll(".ccmark").forEach((x) => x.remove()); });
   h.addEventListener("dragover", (e) => {
+    // Projects fix: holding a card near the top or bottom edge scrolls the page, so a far group can be reached
+    if ((U.dragLeaf || U.dragP || dragId) && (e.clientY < 70 || e.clientY > window.innerHeight - 70)) { const now = Date.now(); if (!h._as || now - h._as > 16) { h._as = now; scrollBy(0, e.clientY < 70 ? -22 : 22); } }
     if (window.__CCSANDBOX && (U.dragLeaf || U.dragP)) { const z = sbZone(e); host.querySelectorAll(".sb-before,.sb-after,.sb-in").forEach((x) => x.classList.remove("sb-before", "sb-after", "sb-in")); if (z) { e.preventDefault(); z.el.classList.add("sb-" + z.where); } return; }
     if (U.dragLeaf || (U.dragP && U.dragSub)) { const tg = e.target.closest && (e.target.closest("[data-leaf]") || e.target.closest("[data-player]")); if (!tg) return; e.preventDefault();
       host.querySelectorAll(".over").forEach((x) => x !== tg && x.classList.remove("over")); tg.classList.add("over"); return; }
@@ -3743,16 +3911,11 @@ function wire(h) {
     let m = z.querySelector(".ccmark"); if (!m) { m = document.createElement("div"); m.className = "ccmark"; }
     if (before) before.parentNode.insertBefore(m, before); else z.appendChild(m); });
   h.addEventListener("drop", (e) => {
-    if (window.__CCSANDBOX && (U.dragLeaf || U.dragP)) { const z = sbZone(e); host.querySelectorAll(".sb-before,.sb-after,.sb-in").forEach((x) => x.classList.remove("sb-before", "sb-after", "sb-in")); const leaf = U.dragLeaf, proj = U.dragP; U.dragLeaf = null; U.dragP = null; U.dragSub = false; if (z) { e.preventDefault(); sbDrop(leaf, proj, z); } return; }
-    if (U.dragLeaf) { e.preventDefault(); const id0 = U.dragLeaf; U.dragLeaf = null; const lt = e.target.closest && e.target.closest("[data-leaf]");
-      if (lt && lt.dataset.leaf !== id0) { const tc = cards().find((x) => x.id === lt.dataset.leaf); moveToProject(id0, tc ? tc.project || "" : "", lt.dataset.leaf); return; }
-      const pl = e.target.closest && e.target.closest("[data-player]"); if (pl) moveToProject(id0, pl.dataset.player, null); return; }
-    if (U.dragP && (U.dragSub || (e.target.closest && e.target.closest(".ccsubh,.cclayer")))) { const pl = e.target.closest && e.target.closest("[data-player]"); const p0 = U.dragP; U.dragP = null; U.dragSub = false;
-      if (pl && pl.dataset.player && pl.dataset.player !== p0) { e.preventDefault(); nestProject(p0, pl.dataset.player); } return; }
-    if (U.dragP) { const pb = e.target.closest && e.target.closest("[data-pbox]"); if (pb && pb.dataset.pbox && pb.dataset.pbox !== U.dragP) { e.preventDefault(); const ord = tops().filter((p) => p !== U.dragP); ord.splice(ord.indexOf(pb.dataset.pbox), 0, U.dragP); S.porder = ord; U.dragP = null; save(); draw(); } return; }
+    if (mapDrop(e)) return;
     const z = e.target.closest && e.target.closest("[data-drop]"); if (!z || !dragId) return; e.preventDefault();
     const m = z.querySelector(".ccmark"); let nx = m && m.nextElementSibling; while (nx && !(nx.dataset && nx.dataset.card)) nx = nx.nextElementSibling;
     const id = dragId; dragId = null; moveCard(id, z.dataset.drop, nx && nx.dataset.card !== id ? nx.dataset.card : null); });
+  touchDrag(h);
   new ResizeObserver(() => { const ph = h.clientWidth < 760; if (ph !== h._ph) { h._ph = ph; if (h === host) draw(); } }).observe(h);
 }
 // Esc closes the form, then an opened item, from anywhere on the page
