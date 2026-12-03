@@ -3777,7 +3777,7 @@ function wire(h) {
     const me = t.closest("[data-macedit]"); if (me) { const [eid, how] = me.dataset.macedit.split("|"), e = (D.macedits || []).find((x) => x.id === eid); if (!e) return;
       const words = { beside: "Keep beside the original", new: "Make it the new version", aside: "Set aside" }[how];
       if (how === "new" && !confirm(`Make his edit the new ${e.original}? The old one is shelved first.`)) return;
-      if (!ship(`${words}: ${e.name}`, [{ action: "mac-edit", id: eid, how, target: "mac" }], null, U.open, { no: "It is done on EX-44; to change it, tell a chat." })) toast(`${words}: on the real home this goes to EX-44.`);
+      if (!ship(`${words}: ${e.name}`, [{ action: "mac-edit", edit: eid, how, target: "mac" }], null, U.open, { no: "It is done on EX-44; to change it, tell a chat." })) toast(`${words}: on the real home this goes to EX-44.`);
       return; }
     const cp = t.closest("[data-copy]"); if (cp) { try { navigator.clipboard.writeText(cp.dataset.copy); toast("Folder copied: paste it into File Explorer on la57."); } catch (x) { toast(cp.dataset.copy); } return; }
     const pkm = t.closest("[data-pkm]"); if (pkm) { pkNow().model = pkm.dataset.pkm; draw(); return; }
