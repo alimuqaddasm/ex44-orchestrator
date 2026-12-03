@@ -441,6 +441,7 @@ a{color:var(--blue)}a:hover{color:var(--ink)}
 .ex .cckit{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
 .ex .cckf{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px;font-size:12.5px;align-items:baseline}
 .ex .cckf .num{overflow-wrap:anywhere}
+.ex .cckwm{display:flex;gap:4px;flex-wrap:wrap;margin:2px 0 6px}
 .ex .ccatt.bad{border-color:color-mix(in oklch,var(--bad) 40%,transparent)}
 .ex .ccach{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.45;padding:8px 10px;border-radius:8px;background:var(--ok-d)}
 .ex .ccach svg{color:var(--ok);margin-top:3px;flex:none}
@@ -1057,7 +1058,7 @@ a{color:var(--blue)}a:hover{color:var(--ink)}
 .ex .ccsavem{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font:500 11.5px/1 var(--f);color:var(--ink3);text-transform:none;letter-spacing:0}
 .ex .ccsavem.ok{color:var(--ok)}
 
-/* Projects fix (2 Dec): the date tile, small, on the Projects map's cards; high = red edge and a flag; done = a green tick
+/* Projects fixes (2 Dec): the date tile, small, on the Projects map's cards; high = red edge and a flag; done = a green tick
    and a faded card; late = red tile; today = amber tile. A message never covers Save: with a form or card open it sits on top. */
 .ex .ccmt{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border-radius:7px;background:var(--g2);line-height:1}
 .ex .ccmt i{font:600 7px/1 var(--m);letter-spacing:.06em;color:var(--ink3);font-style:normal}.ex .ccmt b{font:600 12px/1 var(--m);color:var(--ink)}
@@ -2075,7 +2076,7 @@ window.EX44LS = { html, bind, state: () => S, set: (o) => { Object.assign(S, o);
 (function () {
 "use strict";
 if (window.EX44CC) return;
-let D = ((window.__LIVE && window.__LIVE.cc) || {"tasks":[],"chats":{},"classes":[],"asks":{},"projects":[],"tree":{},"porder":[],"plevel":{},"needs":[],"today":"2026-12-02"});
+let D = ((window.__LIVE && window.__LIVE.cc) || {"tasks":[],"chats":{},"classes":[],"asks":{},"projects":[],"tree":{},"porder":[],"plevel":{},"needs":[],"today":"2026-12-03"});
 // The wiring pass (M3, M4): on the preview home (window.__CCLIVE) the data comes from EX-44's cc.json through live.js, and every
 // change Ali makes is sent to EX-44 through the home's own button road (act: sent at once, then done). What stays in
 // this browser: the project layout, steps ticks, session numbers. The canvas copy keeps working with baked data.
@@ -2229,7 +2230,7 @@ function reconcile() {
 const dTask = (id) => (D.tasks || []).find((t) => t.id === id);
 let U = { draft: Object.assign({}, S.drafts || {}), pri: "all", wait: "all", sort: "board", qmenu: null, linkOpen: null, linkQ: "", showMergedSb: true, nopen: null, form: null, level: "all", project: "", lanes: false, q: "", open: null, view: "board", tab: "overview", phoneCol: "waiting on Ali", toast: "", showMerged: false, dragP: null };
 
-// Projects fix (the brief: "nothing typed is lost"): a half-typed sub-layer name, task title, rename or form is kept in
+// Projects fixes (the brief: "nothing typed is lost"): a half-typed sub-layer name, task title, rename or form is kept in
 // this browser as it is typed and comes back after a reload, in the same box. It goes when the box is closed or saved.
 function typing(kind, v) { S.typing = S.typing || {}; if (v == null) { if (!(kind in S.typing)) return; delete S.typing[kind]; } else S.typing[kind] = v; clearTimeout(typing.h); typing.h = setTimeout(save, 200); }
 { const TY = S.typing || {};
@@ -2254,7 +2255,7 @@ const rawParentOf = (p) => (p in S.ptree ? S.ptree[p] : (D.tree || {})[p] || "")
 const parentOf = (p) => { let x = rawParentOf(p), n = 0; while (x && S.pdel && S.pdel[x] && n++ < 12) x = rawParentOf(x); return x; };
 const liveProj = (p) => { let x = p, n = 0; while (x && S.pdel && S.pdel[x] && n++ < 12) x = rawParentOf(x); return x || ""; };
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-// Projects fix (Ali 2 Dec: "it doesn't let me create LMM-01 inside Maarif inside Forward Planning"): a layer's name
+// Projects fixes (Ali 2 Dec: "it doesn't let me create LMM-01 inside Maarif inside Forward Planning"): a layer's name
 // only has to be new among its own siblings, like a folder. Inside, each layer has a key that is unique on the whole
 // board; it is the name itself unless that name is used elsewhere, then "LMM-01 (Maarif)". The page shows the name (LB).
 const LB = (p) => (p == null || p === "" ? p : (S.plab && S.plab[p] != null ? S.plab[p] : (D.plabel || {})[p]) || p);
@@ -2358,7 +2359,7 @@ function makeSub(parent, label) {
     { reqs: [{ action: "task", op: "unproject", project: name, target: "new" }], local: () => { PHIDE[name] = 1; S.pnew = S.pnew.filter((x) => x.name !== name); delete S.ptree[name]; },
       pend: () => ({ key: "unproj:" + name, test: () => !feedNames().has(name), clear: () => { delete PHIDE[name]; } }) });
 }
-// Projects fix (the brief: "delete or shelve"): a layer is taken off, never deleted. Its cards and sub-layers move up
+// Projects fixes (the brief: "delete or shelve"): a layer is taken off, never deleted. Its cards and sub-layers move up
 // to its parent (a top project's cards become single tasks); EX-44 keeps the layer under "shelved" and Undo puts all back.
 function shelveProject(p) {
   const par = parentOf(p), lab = LB(p);
@@ -2671,7 +2672,7 @@ const KDOT = { "waiting on Ali": "you", doing: "chat", planned: "park", done: "d
 function leafHtml(c) {
   const k = c.col === "doing" && nowLine(c) && nowLine(c).k === "you" ? "you" : KDOT[c.col];
   const label = c.kind === "class" ? `${c.c.code}, ${c.c.dname} ${c.c.date}` : shownTitle(c);
-  // Projects fix (Ali 1 Dec: the date tile is liked; high and done cards did not get it here): the same tile, small
+  // Projects fixes (Ali 1 Dec: the date tile is liked; high and done cards did not get it here): the same tile, small
   const iso = c.kind === "class" ? c.c.iso || "" : dueOf(c), hi = priOf(c) === "high", done = c.col === "done";
   const tip = label + " · " + CNAME[c.col] + (hi ? " · high priority" : "") + (iso ? " · " + (done ? "was due " : "due ") + fd(iso) : "") + (nowLine(c) && !done ? ": " + nowLine(c).text : "") + (c.t && c.t.placed ? " · put here by its class or course: " + c.t.placed : "");
   return `<div class="ccleafw" data-leaf="${esc(c.id)}" draggable="${c.kind === "own" && !window.__CCSANDBOX ? "false" : "true"}"><button type="button" class="ccleaf l-${k}${isMerged(c) ? " merged" : ""}${hi ? " hi" : ""}${done ? " isdone" : ""}" data-open="${esc(c.id)}" title="${esc(tip)}">${miniTile(iso, c) || `<span class="dot" style="background:${DOT[k] || "var(--ink3)"};width:7px;height:7px"></span>`}<span class="cclt">${esc(short(label, 44))}</span>${hi && !iso ? `<i class="ccmflag" aria-label="High priority">${ic("flag", 11)}</i>` : ""}${done && !iso ? `<i class="ccmdone" aria-label="Done">${ic("check", 11)}</i>` : ""}</button>${statChip(c.id)}${window.__CCSANDBOX && c.kind !== "class" ? `<button type="button" class="ccx cccp" data-copy-card="${esc(c.id)}" aria-label="Copy ${esc(label)}" title="Make a copy here, then drag it where it should also be">${ic("copy", 12)}</button>` : ""}${window.__CCSANDBOX ? `<button type="button" class="ccx" data-del-card="${esc(c.id)}" aria-label="Delete ${esc(label)} from this arrangement" title="Delete (Undo brings it back)">${ic("x", 12)}</button>` : ""}</div>`;
@@ -2971,7 +2972,7 @@ function drawerHtml(c, marks) {
   // 27 Nov notes: a visible Edit beside Close, and the two one-tap marks (priority, who it waits on) under the slider
   const seg = (attr, list, cur) => `<div class="ccsegs" role="group">${list.map(([k, n]) => `<button type="button" class="ccseg${cur === k ? " on" : ""}${attr === "data-dpri" && k === "high" ? " hi" : ""}" ${attr}="${esc(k)}" aria-pressed="${cur === k}">${esc(n)}</button>`).join("")}</div>`;
   const quick = canSet ? `<div class="ccquick"><div class="ccqf"><span class="lab">${ic("flag", 12)}Priority</span>${seg("data-dpri", PRI, priOf(c))}</div><div class="ccqf"><span class="lab">${ic("users", 12)}Waits on${c.col === "waiting on Ali" ? "" : " (when in Waits on you)"}</span>${seg("data-dwait", WAITS.map((x) => [x[0], x[1]]), waitOf(c))}</div></div>` : "";
-  // Projects fix: the place on the opened card is a button: Move to, with the same find-as-you-type list as M on the map
+  // Projects fixes: the place on the opened card is a button: Move to, with the same find-as-you-type list as M on the map
   const head = `<div class="ccrow ccdcrumb">${c.kind === "own" ? (c.project ? projq(c.project) : `<span class="ccproj">${ic("star", 11)}Single task</span>`) : `<button type="button" class="ccproj ccmovebtn" data-pmovebtn="${esc(c.id)}" aria-haspopup="menu" aria-expanded="${U.pmove === c.id}" title="Move it to another group">${ic(c.project ? "layers" : "star", 11)}<span class="ccmvp">${esc(c.project ? pathOf(c.project) : "Single task")}</span><span class="ccmvw">Move to</span>${ic("chev", 11)}</button>`}<span style="flex:1"></span><button class="btn ghost sm ccedit" type="button" data-act="${c.kind === "class" ? "editclass" : "edit"}" title="Edit title, due, priority, scope">${ic("pen", 13)}Edit</button><button class="ccicon" type="button" data-act="close" aria-label="Close (Esc)" title="Close (Esc)">${ic("x", 16)}</button></div>
     ${c.kind !== "class" && U.trename === c.id ? `<input class="ccdt ccren cctren" data-trename-in="${esc(c.id)}" value="${esc(U.trenameText != null ? U.trenameText : shownTitle(c))}" aria-label="New title">`
       : c.kind !== "class" ? `<h2 class="id ccdt"><button type="button" class="cctbtn" data-trename="${esc(c.id)}" title="Click to rename">${esc(shownTitle(c))}${ic("pen", 14)}</button></h2>` : `<h2 class="id ccdt">${esc(c.c.code + " Class Kit")}</h2>`}
@@ -3003,14 +3004,16 @@ function drawerHtml(c, marks) {
       body += `<section class="dsec"><span class="lab">2. Files found${num(`${k.files.length} of ${k.files.length + k.unplaced.length}`)} ${tm(7)}</span>`;
       if (k.unplaced.length) body += k.unplaced.map((u) => `<div class="ccatt bad">${ic("x", 16)}<div style="flex:1;min-width:0"><div style="font-weight:500">${esc(u[0])}</div><div class="lab">${esc(u[1])}. The kit never guesses: say which lesson in a late ask.</div></div></div>`).join("");
       const g = {}; k.files.forEach((f) => (g[f[0]] = g[f[0]] || []).push(f));
-      body += Object.keys(g).map((name) => `<div class="cckit"><div class="ccrow"><b>${esc(name)}</b><span class="ccnum" style="margin-left:auto">${g[name].length}</span></div>${g[name].map((f) => `<div class="cckf"><span class="lab">${esc(f[1])}</span><span class="num">${esc(f[2])}</span></div>`).join("")}</div>`).join("");
+      body += Object.keys(g).map((name) => `<div class="cckit"><div class="ccrow"><b>${esc(name)}</b><span class="ccnum" style="margin-left:auto">${g[name].length}</span></div>${g[name].map((f) => `<div class="cckf"><span class="lab">${esc(f[1])}</span><span class="num">${esc(f[2])}</span>${whereMarks(f)}</div>`).join("")}</div>`).join("");
       body += `</section><section class="dsec"><span class="lab">3. Make the zip</span><div class="ccrow">${machine(LIVEM() ? "Gather into a zip and send to la57" : "Gather into a zip (small Haiku chat)", "dl", true)}${machine("Make PDFs too?", "file")}</div></section>`;
+      body += whereBlock(k);
       if (LIVEM()) body += `<section class="dsec"><span class="lab">Class prep</span><div class="ccrow">${machine("Start class prep", "chat", true)}<span class="lab">A Sonnet chat with this kit in its brief, for late asks and fixes.</span></div></section>`;
       if (k.folder) body += `<section class="dsec"><span class="lab">4. On la57 ${tm(9)}</span><div class="ccatt">${ic("folder", 16)}<div style="flex:1;min-width:0"><div style="font-weight:500">${esc(k.zip)}</div><div class="lab num" style="overflow-wrap:anywhere">${esc(k.folder)}</div></div><button class="btn" type="button" data-copy="${esc(k.folder)}">${ic("copy")}Copy folder</button></div></section>`;
       body += `<section class="dsec"><span class="lab">5. Send it</span><div class="ccrow">${k.sent ? st("done", "Marked sent " + (k.sentAt || ""), "check") : machine("Mark sent to the mentor", "check")}</div>
         <p class="lab" style="margin:0">Marking it sent only stamps the kit. The card stays where it is until you move it.</p>
         ${U.follow === c.id && c.col !== "done" ? `<div class="askbox ccask"><p class="ccq" style="margin:0">The kit is marked sent. Move this card to Done too?</p><div class="ccrow"><button class="btn you" type="button" data-follow="yes">${ic("check")}Move to Done</button><button class="btn ghost" type="button" data-follow="no">Leave it where it is</button></div></div>` : ""}</section>`;
     }
+    body += macEditsBlock(c);
     if (c.c.task && chatOf(c)) { body += nowBlock(c); body += summaryBlock(c, null);
     }
     if (c.c.task) body += chatsBlock(c);
@@ -3431,6 +3434,30 @@ function kpRows(c) {
 }
 
 // the buttons that ask a chat or la57 to act (live only); true when handled
+// Mac sync (Ali, 2 Dec): each kit file on la57, on Drive and on the mentor's Mac. EX-44 cannot send to the Mac; his button
+// brings files and its receipt says what the Mac holds. "Make sure" sends the kit to la57 and its files to Drive at once.
+const WM = { ok: ["done", "there", "check"], old: ["you", "old copy", "clock"], sending: ["chat", "on its way", "clock"], no: ["park", "not there", "x"], unknown: ["park", "no press yet", "clock"] };
+function whereMarks(f) {
+  if (!f[5]) return "";
+  return `<span></span><span class="cckwm">${["la57", "Drive", "His Mac"].map((n, i) => { const w = WM[f[5][i]] || WM.no; return st(w[0], `${n}: ${w[1]}`, w[2]); }).join("")}</span>`;
+}
+function whereBlock(k) {
+  const w = k.where; if (!w || !w.total) return "";
+  const all = w.la57_ok === w.total && w.drive_ok === w.total;
+  return `<section class="dsec"><span class="lab">On la57, Drive and his Mac</span>
+    <div class="ccrow">${st(w.la57_ok === w.total ? "done" : "you", "la57", "", `${w.la57_ok} of ${w.total}`)}${st(w.drive_ok === w.total ? "done" : "you", "Drive", "", `${w.drive_ok} of ${w.total}`)}${st(w.mac_ok === w.total ? "done" : "you", "His Mac", "", `${w.mac_ok} of ${w.total}`)}</div>
+    <div class="ccrow"><button class="btn${all ? "" : " you"}" type="button" data-machine="Make sure">${ic("check")}Make sure</button><span class="lab">Sends the kit to la57 and its files to Drive now. Only his button brings files to his Mac.</span></div>
+    ${w.mac_ok < w.total ? `<p class="lab" style="margin:0">${w.mac_at ? `His last press: ${esc(w.mac_when || w.mac_at)}.` : "No press from his Mac has reached EX-44 yet."} Ask him to press "Update IoUT from Drive" once la57 and Drive show every file.</p>` : ""}</section>`;
+}
+function macEditsBlock(c) {
+  const E = D.macedits || []; if (!E.length) return "";
+  const cls = cards().filter((x) => x.kind === "class").sort((a, b) => (a.c.days ?? 99) - (b.c.days ?? 99));
+  const first = cls.find((x) => x.c.kit) || cls[0];   // the soonest class card with a kit, else the soonest class card
+  if (!first || first.id !== c.id) return "";   // shown once
+  return `<section class="dsec"><span class="lab">From his Mac${num(E.length)}</span>${E.map((e) => `<div class="ccatt"><div style="flex:1;min-width:0"><div style="font-weight:500;overflow-wrap:anywhere">${esc(e.name)}</div><div class="lab" style="overflow-wrap:anywhere">His edit of ${esc(e.original)}. Arrived ${esc(e.arrived)}.</div></div>
+    <div class="ccrow"><button class="btn you" type="button" data-macedit="${esc(e.id)}|beside">${ic("check")}Keep beside the original</button><button class="btn" type="button" data-macedit="${esc(e.id)}|new">Make it the new version</button><button class="btn ghost" type="button" data-macedit="${esc(e.id)}|aside">Set aside</button></div></div>`).join("")}
+    <p class="lab" style="margin:0">Beside: it joins the course files as "(MAC edits)" next to the original. New version: the old one is shelved first. Set aside: it stays in the holding inbox. Nothing is deleted.</p></section>`;
+}
 function machine(label, el) {
   const c = cards().find((x) => x.id === U.open); if (!c) return false;
   const ch = c.t && c.t.chats[0];
@@ -3463,6 +3490,8 @@ function machine(label, el) {
     if (label === "Mark sent to the mentor") { const cid0 = c.id; ship(`Mark the ${c.c.code} kit sent`, [{ action: "kit-sent", class: k, date: d, target: k }], null, cid0,
         { reqs: [{ action: "kit-unsent", class: k, date: d, target: k }] });
       if (c.c.task && c.col !== "done" && !S.followAsked[cid0]) { U.follow = cid0; S.followAsked[cid0] = 1; save(); draw(); } return true; }
+    if (label === "Make sure") { ship(`Make sure the ${c.c.code} kit is on la57 and Drive`, [{ action: "kit-sure", class: k, date: d, target: k }], null, c.id,
+        { no: "The files are on la57 and Drive now; taking them off needs your GO, so they stay." }); return true; }
     if (label.startsWith("Gather into a zip")) { ship(`Send the ${c.c.code} kit to la57 with its zip`, [{ action: "kit-send", class: k, date: d, target: k }], null, c.id,
         { no: "The kit is on la57 now; taking files off la57 needs your GO, so it is left there." }); return true; }
     if (label === "Make PDFs too?") { if (confirm("Ask la57 for the PDFs of this kit's Word and deck files? They join the zip when they are back.")) ship(`PDFs for the ${c.c.code} kit`, [{ action: "kit-pdfs", class: k, date: d, target: k }], null, c.id,
@@ -3632,7 +3661,7 @@ function mapDrop(e) {
     if (pb && pb.dataset.pbox && pb.dataset.pbox !== p0) { e.preventDefault(); const ord = tops().filter((p) => p !== p0); ord.splice(ord.indexOf(pb.dataset.pbox), 0, p0); setPorder(ord); } return true; }
   return false;
 }
-// Projects fix: the order of the top projects is kept on EX-44 too (it lived in one browser only)
+// Projects fixes: the order of the top projects is kept on EX-44 too (it lived in one browser only)
 function setPorder(ord) {
   const old = tops(); S.porder = ord; save(); draw();
   if (!LIVEM()) return;
@@ -3641,7 +3670,7 @@ function setPorder(ord) {
     { key: "porder", test: () => same((D.porder || []).filter((p) => ord.includes(p)), ord.filter((p) => (D.porder || []).includes(p))), clear: () => { S.porder = null; } }, "proj:top",
     { reqs: [{ action: "task", op: "porder", value: old, target: "new" }], local: () => { S.porder = old; } });
 }
-// Projects fix (Ali 1 Dec: drag on the phone): a finger drags too; the browser never starts a drag from touch. Hold a
+// Projects fixes (Ali 1 Dec: drag on the phone): a finger drags too; the browser never starts a drag from touch. Hold a
 // card or a layer's tag for a moment (it lifts), then move: the place under the finger lights up; lift to drop it there.
 // A quick swipe still scrolls. Near the top or bottom edge the page scrolls by itself.
 function touchDrag(h) {
@@ -3745,6 +3774,11 @@ function wire(h) {
     const pa = t.closest("[data-padd]"); if (pa) { U.form = { mode: "task", project: pa.dataset.padd, col: "planned" }; draw(); return; }
     const pe = t.closest("[data-pedit]"); if (pe) { U.pmenu = null; U.form = { mode: "project", name: pe.dataset.pedit }; draw(); return; }
     const psh = t.closest("[data-pshelve]"); if (psh) { U.pmenu = null; shelveProject(psh.dataset.pshelve); return; }
+    const me = t.closest("[data-macedit]"); if (me) { const [eid, how] = me.dataset.macedit.split("|"), e = (D.macedits || []).find((x) => x.id === eid); if (!e) return;
+      const words = { beside: "Keep beside the original", new: "Make it the new version", aside: "Set aside" }[how];
+      if (how === "new" && !confirm(`Make his edit the new ${e.original}? The old one is shelved first.`)) return;
+      if (!ship(`${words}: ${e.name}`, [{ action: "mac-edit", id: eid, how, target: "mac" }], null, U.open, { no: "It is done on EX-44; to change it, tell a chat." })) toast(`${words}: on the real home this goes to EX-44.`);
+      return; }
     const cp = t.closest("[data-copy]"); if (cp) { try { navigator.clipboard.writeText(cp.dataset.copy); toast("Folder copied: paste it into File Explorer on la57."); } catch (x) { toast(cp.dataset.copy); } return; }
     const pkm = t.closest("[data-pkm]"); if (pkm) { pkNow().model = pkm.dataset.pkm; draw(); return; }
     const pke = t.closest("[data-pke]"); if (pke) { pkNow().effort = pke.dataset.pke; draw(); return; }
@@ -3898,7 +3932,7 @@ function wire(h) {
     if (!c) return; dragId = c.dataset.card; c.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", dragId); } catch (x) {} });
   h.addEventListener("dragend", () => { dragId = null; U.dragP = null; U.dragLeaf = null; U.dragSub = false; host.querySelectorAll(".dragging,.over,.dragon").forEach((x) => x.classList.remove("dragging", "over", "dragon")); host.querySelectorAll(".ccmark").forEach((x) => x.remove()); });
   h.addEventListener("dragover", (e) => {
-    // Projects fix: holding a card near the top or bottom edge scrolls the page, so a far group can be reached
+    // Projects fixes: holding a card near the top or bottom edge scrolls the page, so a far group can be reached
     if ((U.dragLeaf || U.dragP || dragId) && (e.clientY < 70 || e.clientY > window.innerHeight - 70)) { const now = Date.now(); if (!h._as || now - h._as > 16) { h._as = now; scrollBy(0, e.clientY < 70 ? -22 : 22); } }
     if (window.__CCSANDBOX && (U.dragLeaf || U.dragP)) { const z = sbZone(e); host.querySelectorAll(".sb-before,.sb-after,.sb-in").forEach((x) => x.classList.remove("sb-before", "sb-after", "sb-in")); if (z) { e.preventDefault(); z.el.classList.add("sb-" + z.where); } return; }
     if (U.dragLeaf || (U.dragP && U.dragSub)) { const tg = e.target.closest && (e.target.closest("[data-leaf]") || e.target.closest("[data-player]")); if (!tg) return; e.preventDefault();
