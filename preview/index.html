@@ -1081,6 +1081,51 @@ a{color:var(--blue)}a:hover{color:var(--ink)}
 .ex button.ccmovebtn:hover,.ex button.ccmovebtn[aria-expanded="true"]{border-color:var(--line2);background:var(--g2)}
 .ex .ccmvw{margin-left:4px;padding-left:6px;border-left:1px solid var(--line);color:var(--ink3)}
 
+/* ---------- Note what happened (Ali 3 Dec): one button on every view, a box, point mode, his notes with open or fixed ---------- */
+#xn-root{background:none;display:contents}
+#xn-root .xn-fab{position:fixed;right:16px;bottom:16px;z-index:80;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px 0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--g0);color:var(--ink);font:500 13px/1 var(--f);box-shadow:0 6px 22px -8px oklch(20% .02 250 / .35),0 1px 2px oklch(20% .02 250 / .12);cursor:pointer;transition:transform .15s,box-shadow .15s}
+#xn-root .xn-fab:hover{transform:translateY(-1px);box-shadow:0 10px 26px -8px oklch(20% .02 250 / .4)}
+#xn-root .xn-fab:focus-visible,#xn-root button:focus-visible,#xn-root textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#xn-root .xn-fab.on{background:var(--ink);color:var(--g0);border-color:var(--ink)}
+#xn-root .xn-n{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--amber-d);color:var(--amber);font:600 11px/20px var(--m);text-align:center}
+#xn-root .xn-panel{position:fixed;right:16px;bottom:64px;z-index:81;width:min(400px,calc(100vw - 32px));max-height:min(640px,calc(100vh - 96px));overflow:auto;display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--line2);border-radius:14px;background:var(--g0);color:var(--ink);font:14px/1.45 var(--f);box-shadow:0 24px 60px -20px oklch(20% .02 250 / .45)}
+#xn-root .xn-head{display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:center}
+#xn-root .xn-head b{font:600 15px/1.3 var(--id)}
+#xn-root .xn-head .ccicon{grid-row:1/3;grid-column:2}
+#xn-root .xn-sub,#xn-root .xn-when,#xn-root .xn-tip{color:var(--ink3);font-size:12px}
+#xn-root .xn-ta{display:block;padding:0}
+#xn-root .xn-ta textarea{width:100%;min-height:72px;resize:vertical;box-sizing:border-box;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;background:var(--g1);color:var(--ink);font:14px/1.45 var(--f)}
+#xn-root .xn-pin{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:9px;background:var(--amber-d);color:var(--ink);font-size:13px}
+#xn-root .xn-pin svg{color:var(--amber);flex:none;margin-top:2px}#xn-root .xn-pin>span{flex:1;min-width:0;overflow-wrap:anywhere}
+#xn-root .xn-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#xn-root .xn-tip{margin:0}
+#xn-root .xn-lh{display:flex;gap:6px;align-items:center;padding-top:8px;border-top:1px solid var(--line)}
+#xn-root .xn-lh b{flex:1;font:600 13px/1 var(--id)}
+#xn-root .xn-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+#xn-root .xn-row{padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--g1);display:flex;flex-direction:column;gap:5px}
+#xn-root .xn-row.fixed{opacity:.78}
+#xn-root .xn-rh{display:flex;gap:8px;align-items:center}
+#xn-root .xn-rh .xn-when{flex:1}
+#xn-root .xn-tx{margin:0;font-size:13.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+#xn-root .xn-on{display:flex;gap:6px;align-items:flex-start;color:var(--ink2);font-size:12px}#xn-root .xn-on svg{flex:none;margin-top:2px}
+#xn-root .xn-st{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:999px;font:500 11.5px/1 var(--f)}
+#xn-root .xn-st.s-you{background:var(--amber-d);color:var(--amber)}#xn-root .xn-st.s-done{background:var(--ok-d);color:var(--ok)}
+#xn-root .xn-st.s-chat{background:var(--blue-d);color:var(--blue)}#xn-root .xn-st.s-bad{background:var(--bad-d);color:var(--bad)}#xn-root .xn-st.s-park{background:var(--tn);color:var(--ink2)}
+#xn-root .xn-lnk{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--blue);font:500 12px/1 var(--f);cursor:pointer;padding:4px}
+#xn-root .xn-fail{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-radius:8px;background:var(--bad-d);color:var(--bad);font-size:12.5px}
+#xn-root .xn-soft{color:var(--ink3);font-size:12px}
+#xn-root .xn-fix{display:flex;gap:6px;align-items:flex-start;padding:7px 9px;border-radius:8px;background:var(--ok-d);color:var(--ink);font-size:12.5px}#xn-root .xn-fix svg{color:var(--ok);flex:none;margin-top:2px}
+#xn-root .xn-empty,#xn-root .xn-sep{color:var(--ink3);font-size:12px;padding:2px 2px}
+#xn-root .xn-sep{text-transform:uppercase;letter-spacing:.06em;font:600 11px/1 var(--m);padding-top:6px}
+#xn-root .xn-bar{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:82;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 32px);padding:9px 10px 9px 14px;border-radius:12px;background:var(--ink);color:var(--g0);font:13px/1.35 var(--f);box-shadow:0 14px 40px -14px oklch(20% .02 250 / .5)}
+#xn-root .xn-bar .btn{background:var(--g0);color:var(--ink)}
+#xn-root .xn-hl{position:fixed;z-index:79;pointer-events:none;border:2px solid var(--amber);border-radius:8px;background:oklch(80% .14 75 / .12);transition:all .06s}
+#xn-root .xn-hl span{position:absolute;left:-2px;bottom:calc(100% + 4px);max-width:min(360px,80vw);padding:3px 8px;border-radius:6px;background:var(--amber);color:#1a1205;font:500 11.5px/1.3 var(--f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.xn-pointing,html.xn-pointing *{cursor:crosshair !important}
+.xn-lit{outline:3px solid var(--amber) !important;outline-offset:3px;border-radius:8px;transition:outline-color .3s}
+@media (max-width:620px){#xn-root .xn-fl{display:none}#xn-root .xn-fab{width:44px;height:44px;padding:0;justify-content:center;right:12px;bottom:12px}#xn-root .xn-n{position:absolute;top:-4px;right:-4px}#xn-root .xn-panel{right:12px;left:12px;width:auto;bottom:64px}}
+@media (prefers-reduced-motion:reduce){#xn-root .xn-fab,#xn-root .xn-hl{transition:none}}
+
 /* Lesson status panel (25 Nov 2026), top of the mentor view. Home tokens only, plus one teal for "revised / made from" */
 .ex-light .lsp{--lsM:oklch(52% 0.09 190 / .28);--lsT:oklch(52% 0.09 190);--lsTd:oklch(60% 0.09 190 / .13);--lsF:oklch(52% 0.09 190);--lsH:oklch(52% 0.09 190 / .45);--lsE:var(--g3)}
 .ex-dark .lsp{--lsM:oklch(74% 0.09 190 / .3);--lsT:oklch(80% 0.09 190);--lsTd:oklch(80% 0.09 190 / .14);--lsF:oklch(74% 0.09 190);--lsH:oklch(74% 0.09 190 / .4);--lsE:var(--g3)}
@@ -2063,6 +2108,233 @@ function bind(root, again) {
   root.addEventListener("input", (e) => { const t = e.target.closest("[data-ls-note]"); if (!t) return; S.notes[t.dataset.lsNote] = t.value; save(); });
 }
 window.EX44LS = { html, bind, state: () => S, set: (o) => { Object.assign(S, o); save(); } };
+})();
+
+/* EX-44 home: "Note what happened" (Ali 3 Dec via the home keeper: "a comment box or suggestion box on home so I
+   can put in my fuzzy and weird experiences while they happen and point to them in real time").
+   One small button on every view opens a box. "Point at it" lets Ali click the thing that went wrong (a card, a button, a panel):
+   the note is pinned to it with the view, the item and the time, plus a little page state (which view, which card is open,
+   any red box on screen, the feed's age line). No screenshot is taken.
+   The note is kept in this browser the moment Save is pressed (localStorage "ex44-notes-v1"), so a reload never loses it,
+   then filed as one hub-notes request (action "experience", kind "experience") on its own road: it does not wait for, or
+   depend on, any other button. Until EX-44 has it, it is sent again every minute (EX-44 keeps a note once, by its id).
+   The list shows each note as Saving, Not sent yet, Open or Fixed (fixed notes carry the home keeper's words). */
+(function () {
+"use strict";
+if (window.EX44NOTE) return;
+const KEY = "ex44-notes-v1", RETRY_MS = 60000;
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const P = { note: "M6 4h9l3 3v13H6zM9 10h6M9 14h6", aim: "M12 3v4M12 17v4M3 12h4M17 12h4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", x: "M6 6l12 12M18 6 6 18",
+  check: "M5 12.5l4.5 4.5L19 7.5", clock: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2", undo: "M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3", eye: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", pin: "M9 4h6l-1 6 3 3H7l3-3zM12 13v7" };
+const ic = (n, s) => `<svg width="${s || 15}" height="${s || 15}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const pkt = (t) => new Date(t).toLocaleString("en-GB", { timeZone: "Asia/Karachi", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false });
+const short = (t, n) => (t && t.length > n ? t.slice(0, n - 1) + "…" : t || "");
+
+// ---------- kept in this browser ----------
+let S = { out: [], draft: "", pin: null, open: false };
+try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && typeof v === "object") S = Object.assign(S, v); } catch (e) {}
+S.out = Array.isArray(S.out) ? S.out : [];
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const U = { pointing: false, hover: null, busy: {}, flash: "" };
+const live = () => !!(window.__CCLIVE && window.__ex44live && window.__ex44live.file);
+const feedNotes = () => { const d = (window.__LIVE && window.__LIVE.cc) || (window.EX44CC && window.EX44CC._data && window.EX44CC._data()) || {}; return Array.isArray(d.experiences) ? d.experiences : []; };
+
+// ---------- what is on screen: the view, the item, a way back to it ----------
+const VIEWN = { home: "Home", cc: "Command Centre", chats: "Chats", map: "Map", lessons: "Lessons", how: "How it works" };
+function viewName() {
+  const app = window.__ex44, v = (app && app.comp && app.comp.state && app.comp.state.view) || "";
+  let w = VIEWN[v] || (v ? v[0].toUpperCase() + v.slice(1) : "The page");
+  const tab = document.querySelector(".cctools .tab.on");
+  if (v === "cc" && tab) w += ", " + tab.textContent.trim();
+  const dr = document.querySelector(".ccdrawer h2, .ccdrawer .ccdt");
+  if (v === "cc" && dr) w += ", card open";
+  return w;
+}
+const place = () => (window.EX44CC && window.EX44CC.place ? window.EX44CC.place() : location.hash.slice(1));
+const txt = (el) => short(((el.getAttribute && (el.getAttribute("aria-label") || el.getAttribute("title"))) || el.textContent || "").replace(/\s+/g, " ").trim(), 70);
+function cssPath(el) {
+  const parts = [];
+  for (let e = el, i = 0; e && e.nodeType === 1 && e !== document.body && i < 7; e = e.parentElement, i++) {
+    if (e.id && !/^xn-/.test(e.id)) { parts.unshift("#" + CSS.escape(e.id)); break; }
+    const da = [...e.attributes].find((a) => /^data-(card|leaf|need|chat|open|act|view|tab|machine|go|pmenu|kps)$/.test(a.name));
+    if (da) { parts.unshift(`[${da.name}="${CSS.escape(da.value)}"]`); if (da.name === "data-card" || da.name === "data-leaf") break; continue; }
+    const sib = e.parentElement ? [...e.parentElement.children].filter((x) => x.tagName === e.tagName) : [];
+    parts.unshift(e.tagName.toLowerCase() + (sib.length > 1 ? `:nth-of-type(${sib.indexOf(e) + 1})` : ""));
+  }
+  return parts.join(" > ");
+}
+function describe(el) {
+  const card = el.closest("[data-card],[data-leaf]");
+  const btn = el.closest("button,a,[role=button],input,select,textarea,label");
+  const sec = el.closest(".dsec,section,.ccdrawer,[role=dialog],.cccol,.ccpg,aside,header,nav");
+  const lab = (s) => { const h = s && s.querySelector(":scope > .lab, :scope > h2, :scope > h3, :scope > summary, :scope > header"); return h ? txt(h) : ""; };
+  const bits = [];
+  if (btn && btn !== card) bits.push(`${btn.tagName === "INPUT" || btn.tagName === "TEXTAREA" ? "box" : "button"} "${txt(btn) || btn.getAttribute("placeholder") || "?"}"`);
+  if (card) bits.push(`card "${txt(card.matches("[data-leaf]") ? (card.querySelector("[data-open]") || card) : card)}"`);
+  else if (sec && lab(sec)) bits.push(`panel "${lab(sec)}"`);
+  if (!bits.length) bits.push(`"${txt(el) || el.tagName.toLowerCase()}"`);
+  return { item: short(bits.join(" on "), 280), sel: cssPath(btn && btn !== card ? btn : card || el), card: card ? (card.dataset.card || card.dataset.leaf || "") : "" };
+}
+function pageState() {   // cheap and on this page only: no screenshot, nothing from other pages
+  const reds = [...document.querySelectorAll(".ccfail b, .ccfail span:not(.ccfailt)")].map((e) => e.textContent.trim()).filter(Boolean).slice(0, 4);
+  const age = document.querySelector("[data-age], .lvage, .age");
+  const d = (window.__LIVE && window.__LIVE.cc) || {};
+  return JSON.stringify({ place: place(), view: viewName(), w: innerWidth, h: innerHeight, online: navigator.onLine, live: live(),
+    feed: d.changed || d.version || "", age: age ? age.textContent.trim().slice(0, 60) : "", red: reds,
+    toast: ((document.querySelector(".cctoast") || {}).textContent || "").trim().slice(0, 160) }).slice(0, 2900);
+}
+
+// ---------- saving and sending ----------
+const newNid = () => "n-" + new Date().toISOString().replace(/\D/g, "").slice(0, 14) + "-" + Math.random().toString(36).slice(2, 8);
+function addNote() {
+  const ta = document.getElementById("xn-text"), text = ((ta && ta.value) || S.draft || "").trim();
+  if (!text && !S.pin) { U.flash = "Write a word or point at the thing first."; draw(); return; }
+  const pin = S.pin || { item: "", sel: "", card: "", place: place(), view: viewName(), at: new Date().toISOString(), page: pageState() };
+  const n = { nid: newNid(), text, view: pin.view, item: pin.item, where: pin.place, sel: pin.sel, card: pin.card, page: pin.page, at: pin.at, saved: Date.now(), st: "saving", tries: 0, why: "" };
+  S.out.unshift(n); S.draft = ""; S.pin = null; save();   // kept here first: a reload or a failed send never loses it
+  U.flash = live() ? "Saved here. Sending it to EX-44…" : "Saved in this browser. It goes to EX-44 when the home is connected.";
+  draw(); send(n);
+}
+async function send(n) {
+  if (!live()) { n.st = "local"; save(); draw(); return; }
+  if (U.busy[n.nid]) return;
+  U.busy[n.nid] = 1; n.st = "saving"; n.tries = (n.tries || 0) + 1; n.last = Date.now(); save(); draw();
+  let r;
+  try {
+    r = await window.__ex44live.file([{ action: "experience", kind: "experience", target: "note", nid: n.nid, text: n.text, view: n.view, item: n.item, where: n.where, sel: n.sel || "", page: n.page, at: n.at }]);
+  } catch (e) { r = { status: "refused", reason: "not sent: " + (e.message || e) }; }
+  delete U.busy[n.nid];
+  if (r.status === "done") { n.st = "sent"; n.why = ""; U.flash = "Sent. The home keeper has it."; }
+  else if (r.status === "waiting") { n.st = "sent"; n.why = "EX-44 has not answered yet"; }
+  else { n.st = "failed"; n.why = r.reason || "no reason given"; U.flash = ""; }
+  save(); draw();
+}
+function tidy() {   // a note EX-44 shows in its list is safe there: drop the local copy
+  const have = new Set(feedNotes().map((x) => x.nid));
+  const before = S.out.length;
+  S.out = S.out.filter((n) => !have.has(n.nid));
+  if (S.out.length !== before) save();
+}
+setInterval(() => {
+  tidy();
+  S.out.forEach((n) => { if (live() && !U.busy[n.nid] && (n.st === "local" || n.st === "failed" || (n.st === "sent" && Date.now() - (n.last || 0) > 3 * RETRY_MS) || (n.st === "saving" && Date.now() - (n.last || 0) > RETRY_MS)) && Date.now() - (n.last || 0) > RETRY_MS) send(n); });
+  if (S.open) draw();
+}, 15000);
+
+// ---------- point mode ----------
+function startPoint() {
+  const ta = document.getElementById("xn-text"); if (ta) S.draft = ta.value;
+  U.pointing = true; U.hover = null; save(); draw();
+}
+function stopPoint() { U.pointing = false; U.hover = null; draw(); }
+const ours = (el) => el && el.closest && el.closest("#xn-root");
+function onMove(e) {
+  if (!U.pointing) return;
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  if (!el || ours(el)) { U.hover = null; box(null); return; }
+  const tgt = el.closest("button,a,[role=button],input,select,textarea,[data-card],[data-leaf],.dsec,section") || el;
+  U.hover = tgt; box(tgt);
+}
+function onPick(e) {
+  if (!U.pointing) return;
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  if (ours(el)) return;
+  e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+  if (e.type !== "click") return;   // the press itself never reaches the page; the click picks
+  const tgt = U.hover || el; if (!tgt) return;
+  const d = describe(tgt);
+  S.pin = Object.assign(d, { place: place(), view: viewName(), at: new Date().toISOString(), page: pageState() });
+  U.pointing = false; U.hover = null; S.open = true; save(); draw();
+  setTimeout(() => { const ta = document.getElementById("xn-text"); if (ta) ta.focus(); }, 0);
+}
+["pointerdown", "mousedown", "mouseup", "click"].forEach((t) => document.addEventListener(t, onPick, true));
+document.addEventListener("pointermove", onMove, true);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && U.pointing) { e.stopImmediatePropagation(); stopPoint(); return; }
+  if (e.key === "Escape" && S.open && ours(document.activeElement)) { e.stopImmediatePropagation(); S.open = false; save(); draw(); const f = document.getElementById("xn-fab"); if (f) f.focus(); }
+}, true);
+function box(el) {
+  const b = document.getElementById("xn-hl"); if (!b) return;
+  if (!el) { b.hidden = true; return; }
+  const r = el.getBoundingClientRect();
+  Object.assign(b.style, { left: r.left - 3 + "px", top: r.top - 3 + "px", width: r.width + 6 + "px", height: r.height + 6 + "px" });
+  b.hidden = false;
+  const l = document.getElementById("xn-hll"); if (l) l.textContent = describe(el).item;
+}
+function showIt(n) {   // back to where the note was made, and the thing lit up
+  if (n.where && window.EX44CC && window.EX44CC.go) window.EX44CC.go(n.where);
+  setTimeout(() => {
+    let el = null; try { el = n.sel ? document.querySelector(n.sel) : null; } catch (e) {}
+    if (!el && n.card) el = document.querySelector(`[data-card="${CSS.escape(n.card)}"],[data-leaf="${CSS.escape(n.card)}"]`);
+    if (!el) { U.flash = "That place is not on screen now; it may have moved or gone."; draw(); return; }
+    el.scrollIntoView({ block: "center", behavior: "smooth" });
+    el.classList.add("xn-lit"); setTimeout(() => el.classList.remove("xn-lit"), 2600);
+  }, 450);
+}
+
+// ---------- drawing ----------
+const STW = { saving: ["chat", "Saving", "clock"], local: ["park", "Kept here", "clock"], sent: ["chat", "Sent", "check"], failed: ["bad", "Not sent yet", "x"], open: ["you", "Open", "pin"], fixed: ["done", "Fixed", "check"] };
+const pill = (k) => { const w = STW[k]; return `<span class="xn-st s-${w[0]}">${ic(w[2], 12)}${w[1]}</span>`; };
+function rows() {
+  const f = feedNotes(), have = new Set(f.map((x) => x.nid));
+  return S.out.filter((n) => !have.has(n.nid)).map((n) => Object.assign({}, n, { local: true })).concat(f.map((x) => Object.assign({ st: x.status === "fixed" ? "fixed" : "open" }, x)));
+}
+function rowHtml(n) {
+  const when = n.at ? pkt(n.at) : "";
+  return `<li class="xn-row${n.st === "fixed" ? " fixed" : ""}">
+    <div class="xn-rh">${pill(n.st)}<span class="xn-when">${esc(when)}</span>${n.where || n.sel ? `<button type="button" class="xn-lnk" data-xshow="${esc(n.nid)}">${ic("eye", 13)}Show it</button>` : ""}</div>
+    ${n.text ? `<p class="xn-tx">${esc(n.text)}</p>` : ""}
+    <div class="xn-on">${ic("pin", 12)}<span>${esc(n.item ? n.item : "No thing pointed at")} · ${esc(n.view || "")}</span></div>
+    ${n.st === "failed" ? `<div class="xn-fail" role="alert"><b>Not sent yet:</b> ${esc(String(n.why).replace(/^not sent: /i, ""))}. The note is safe on this page and is sent again every minute.<button type="button" class="btn sm" data-xretry="${esc(n.nid)}">${ic("undo", 13)}Send it now</button></div>` : ""}
+    ${n.st === "local" ? `<div class="xn-soft">Kept in this browser. It goes to EX-44 when the home is connected with your key.</div>` : ""}
+    ${n.st === "fixed" && n.fix ? `<div class="xn-fix">${ic("check", 13)}<span>${esc(n.fix)}</span></div>` : ""}
+  </li>`;
+}
+let root = null;
+function draw() {
+  if (!document.body) return;
+  if (!root) { root = document.createElement("div"); root.id = "xn-root"; document.body.appendChild(root); wire(); }
+  const all = rows(), open = all.filter((n) => n.st !== "fixed"), fixed = all.filter((n) => n.st === "fixed");
+  const ta0 = document.getElementById("xn-text"), keep = ta0 && document.activeElement === ta0 ? [ta0.selectionStart, ta0.selectionEnd] : null;
+  if (ta0) S.draft = ta0.value;
+  const pin = S.pin;
+  root.className = "ex " + (document.documentElement.getAttribute("data-theme-live") === "dark" || (!document.documentElement.getAttribute("data-theme-live") && document.querySelector(".ex-dark")) ? "ex-dark" : "ex-light");
+  root.innerHTML = `
+  <div id="xn-hl" class="xn-hl" hidden><span id="xn-hll"></span></div>
+  ${U.pointing ? `<div class="xn-bar" role="status">${ic("aim", 16)}<span><b>Point mode.</b> Click the thing that went wrong. Nothing on the page runs while you point.</span><button type="button" class="btn sm" data-xstop>Stop (Esc)</button></div>` : ""}
+  ${S.open && !U.pointing ? `<section id="xn-panel" class="xn-panel" role="dialog" aria-label="Note what happened">
+    <div class="xn-head"><b>What happened?</b><span class="xn-sub">Fuzzy is fine. Write it as it feels, now.</span><button type="button" class="ccicon" data-xclose aria-label="Close (Esc)">${ic("x", 16)}</button></div>
+    <label class="xn-ta"><textarea id="xn-text" rows="3" placeholder="For example: I pressed Start chat and nothing moved for a minute" aria-label="Your note">${esc(S.draft)}</textarea></label>
+    ${pin ? `<div class="xn-pin">${ic("pin", 13)}<span><b>On</b> ${esc(pin.item)}<br><span class="xn-when">${esc(pin.view)} · ${esc(pkt(pin.at))}</span></span><button type="button" class="ccicon" data-xunpin aria-label="Remove the pointer">${ic("x", 14)}</button></div>` : ""}
+    <div class="xn-acts"><button type="button" class="btn" data-xpoint>${ic("aim")}${pin ? "Point again" : "Point at it"}</button><span style="flex:1"></span><button type="button" class="btn you" data-xsave>${ic("check")}Save note</button></div>
+    <p class="xn-tip">${U.flash ? esc(U.flash) : "Saved the moment you press Save (Ctrl Enter), even if the page is stuck. The home keeper reads every note."}</p>
+    <div class="xn-lh"><b>Your notes</b><span class="ccnum sm">${open.length} open</span>${fixed.length ? `<span class="ccnum sm">${fixed.length} fixed</span>` : ""}</div>
+    <ul class="xn-list">${open.map(rowHtml).join("") || `<li class="xn-empty">No open notes.</li>`}${fixed.length ? `<li class="xn-sep">Fixed</li>` + fixed.slice(0, 20).map(rowHtml).join("") : ""}</ul>
+  </section>` : ""}
+  ${U.pointing ? "" : `<button id="xn-fab" type="button" class="xn-fab${S.open ? " on" : ""}" aria-expanded="${S.open}" aria-controls="xn-panel" title="Note something odd, and point at it">${ic("note", 16)}<span class="xn-fl">Note what happened</span>${open.length ? `<span class="xn-n">${open.length}</span>` : ""}</button>`}`;
+  document.documentElement.classList.toggle("xn-pointing", U.pointing);
+  if (U.pointing && U.hover) box(U.hover);
+  const ta = document.getElementById("xn-text");
+  if (ta && keep) { ta.focus(); try { ta.setSelectionRange(keep[0], keep[1]); } catch (e) {} }
+}
+function wire() {
+  root.addEventListener("click", (e) => {
+    const t = e.target;
+    if (t.closest("#xn-fab")) { S.open = !S.open; U.flash = ""; save(); draw(); if (S.open) setTimeout(() => { const ta = document.getElementById("xn-text"); if (ta) ta.focus(); }, 0); return; }
+    if (t.closest("[data-xclose]")) { S.open = false; save(); draw(); return; }
+    if (t.closest("[data-xpoint]")) { startPoint(); return; }
+    if (t.closest("[data-xstop]")) { stopPoint(); return; }
+    if (t.closest("[data-xunpin]")) { S.pin = null; save(); draw(); return; }
+    if (t.closest("[data-xsave]")) { addNote(); return; }
+    const r = t.closest("[data-xretry]"); if (r) { const n = S.out.find((x) => x.nid === r.dataset.xretry); if (n) send(n); return; }
+    const s = t.closest("[data-xshow]"); if (s) { const n = rows().find((x) => x.nid === s.dataset.xshow); if (n) showIt(n); }
+  });
+  root.addEventListener("input", (e) => { if (e.target.id === "xn-text") { S.draft = e.target.value; save(); } });   // a half-written note survives a reload
+  root.addEventListener("keydown", (e) => { if (e.target.id === "xn-text" && e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); addNote(); } });
+}
+window.EX44NOTE = { draw, _s: () => S, _u: U, tidy, send, describe };
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", draw); else draw();
+setTimeout(() => S.out.forEach((n) => { if (n.st !== "sent" || Date.now() - (n.last || 0) > RETRY_MS) send(n); }), 3000);   // after a reload: whatever was not through goes again
 })();
 
 </script>
@@ -3989,7 +4261,8 @@ window.EX44CC = { marks: false, nav, mount(h) { if (host === h) return; host = h
   needChips: () => { const o = NEEDS.filter((n) => !isCleared(n)); const c = o.filter((n) => n.task).length, u = o.filter((n) => n.unsent).length, f = o.length - c;
     return [["you", "On a card", c, "layers"], ["park", "Not on the board", f, ""]].concat(u ? [["you", "Typed, not sent", u, "clock"]] : []); },
   mountNeeds(h) { if (hostN === h) return; hostN = h; wireNeeds(h); drawNeeds(); }, redraw: draw, ui: (o) => { Object.assign(U, o || {}); draw(); }, _state: () => S,
-  setData, reqFor, pending: PEND, _lp: () => LP, _data: () => D, _marks: { STAT, UNDO, FRESH, FAIL } };   // _marks: the canvas capture sets a state to draw it
+  setData, reqFor, pending: PEND, go: navGo, place: navKey,   // go and place: the note box goes back to where a note was made
+  _lp: () => LP, _data: () => D, _marks: { STAT, UNDO, FRESH, FAIL } };   // _marks: the canvas capture sets a state to draw it
 })();
 
 </script>
